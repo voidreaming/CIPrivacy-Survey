@@ -12,3 +12,8 @@ raw/
 runs/
 *.pdf
 *.zip
+
+# Private draft and its illustrations stay in the author's checkout.
+/writing/survey.md
+/figures/recipient.svg
+/figures/flow.svg

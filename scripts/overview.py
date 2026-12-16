@@ -1,4 +1,4 @@
-"""Recompute the statistical exhibits embedded in the chapter guide."""
+"""Build the grouped reading lists and statistics in the literature map."""
 from collections import Counter
 from html import escape
 import re
@@ -78,7 +78,35 @@ def validation(bench):
                   "Judge agreement not identified", "Papers"], rows)
 
 
-def refresh_overview(text, papers, benches, guidance, audit):
+def reading_tables(groups, papers):
+    """Give every coded record one primary comparison in the reading map."""
+    seen = set()
+    tables = {}
+    for topic, rows in groups.items():
+        lines = ["| Question | Read together | What to compare |", "|---|---|---|"]
+        for row in rows:
+            links = []
+            for paper_id, contribution in row["papers"].items():
+                p = papers[paper_id]
+                expected = {"method": "methods", "bench": p["section"],
+                            "norms": "validity" if p["section"] == "measurement" else "norms"}
+                if paper_id in seen or expected.get(p["role"]) != topic:
+                    raise ValueError(f"Duplicate or misplaced reading map entry: {paper_id}")
+                seen.add(paper_id)
+                path = f"notes/per_paper/{p['role']}/{paper_id}.md"
+                links.append(f"[{p['name']}]({path}) · {contribution}")
+            cells = (row["question"], "<br>".join(links), row["comparison"])
+            if len(links) < 2 or any(not s or "|" in s or "\n" in s for s in cells):
+                raise ValueError(f"Invalid comparison: {row['question']}")
+            lines.append("| " + " | ".join(cells) + " |")
+        tables["read_" + topic] = "\n".join(lines)
+    missing = {i for i, p in papers.items() if p["role"] in ROLES} - seen
+    if missing:
+        raise ValueError(f"Papers missing from reading map: {sorted(missing)}")
+    return tables
+
+
+def refresh_overview(text, papers, benches, guidance, audit, groups):
     core = [p for p in papers.values() if p["role"] in ROLES]
     bench = list(benches.values())
     roles = Counter(r["role"] for r in core)
@@ -90,7 +118,9 @@ def refresh_overview(text, papers, benches, guidance, audit):
     tp = Counter(r["tp"] for r in bench)
     framing = Counter(papers[r["id"]]["ci"] for r in bench)
     blocks = {
-        "scope": (f"**{len(core)} coded papers** · {n} evaluations · {roles['method']} methods and analyses · "
+        **reading_tables(groups, papers),
+        "scope": (f"**{len(core)} papers in {sum(map(len, groups.values()))} comparison groups** · "
+                  f"{n} evaluations · {roles['method']} methods and analyses · "
                   f"{roles['norms']} norms and measurement studies · {len(papers)-len(core)} supporting references"),
         "years": years(core),
         "norms": (f"Of the **{roles['norms']}** papers in this strand, **{norms['authority']}** examine authority and legitimacy, "

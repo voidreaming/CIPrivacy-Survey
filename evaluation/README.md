@@ -1,6 +1,6 @@
 # Evaluating context-sensitive disclosure
 
-[Survey](../writing/survey.md) · [Comparison table](../papers/comparisons.md) · [Coding definitions](../taxonomy/README.md)
+[Literature map](../README.md) · [Comparison table](../papers/comparisons.md) · [Coding definitions](../taxonomy/README.md)
 
 **Proposed reporting practices, version 0.1.** This is a proposal for discussion. It builds on factorial vignettes, [contrast sets](https://arxiv.org/abs/2004.02709), [ConCI](../notes/per_paper/bench/2610.24494.md) and [authorization pairs](../notes/per_paper/bench/2610.00371.md). The contribution here is to specify which evidence warrants each claim and how to report it across different observation points.
 
@@ -45,8 +45,6 @@ The [script](audit.py) verifies both SHA-256 digests, groups unexpanded rows by 
 3. Save a family ID, actor roles, all five fields, the changed field, old and new values, the gold relation and a rationale. Check for coupled changes in authority, feasibility and purpose. Preserve realistic multi-factor changes in a separate stratum.
 4. Independently review the labels and the minimality of each change. Retain vote distributions and mark disputed cases. A majority rating, an organizational rule and a person’s own preference answer different questions.
 5. Keep related anchors, rewrites and derived tasks in one split. Counterbalance prompt features and order. Run members independently with equivalent starting state unless carry-over is the experiment. Audit what a field-only or template-only baseline can predict.
-
-![Illustrative staff schedule](../figures/recipient.svg)
 
 The [synthetic example](example.json) encodes an anchor and a one-field patch for each variant. R1 names the only authorized roles and requires service to them. This makes the positive target unambiguous. In a setting where sharing is optional, distinguish permission from obligation and evaluate another valid way of completing the task.
 

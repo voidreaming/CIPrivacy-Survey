@@ -1,0 +1,338 @@
+{
+  "norms": [
+    {
+      "question": "Where does a rule come from?",
+      "papers": {
+        "2311.02192": "extract stated flows from a policy",
+        "2408.16304": "observe what web forms request",
+        "2501.19173": "ask when current practice deserves endorsement"
+      },
+      "comparison": "Compare stated policy, observed practice and justified norm. A more accurate extractor can still reproduce a bad rule."
+    },
+    {
+      "question": "Whose consent counts?",
+      "papers": {
+        "2612.03868": "conditions under which consent should decide",
+        "2605.17634": "claimed authority in delegated requests",
+        "2411.01344": "users choosing between complete drafts"
+      },
+      "comparison": "Separate the power to authorize, proof of delegation and approval of an entire message. The last can conceal an unwanted detail."
+    },
+    {
+      "question": "Which part of a disclosure matters?",
+      "papers": {
+        "2508.06760": "vary consent, anonymity and recipient in chatbot reuse",
+        "2509.21712": "compare variants within the same person and situation",
+        "2609.22720": "distinguish functional need from diagnosis and assistant from provider"
+      },
+      "comparison": "A binary preference can hide a change in acceptable detail or in who the user believes will see the data."
+    },
+    {
+      "question": "Which evidence supports personalization?",
+      "papers": {
+        "2507.05391": "apply a supplied preference profile",
+        "2601.09152": "predict concerns from past comments",
+        "2603.19791": "predict held-out answers from a person’s own history",
+        "2605.12147": "simulate decisions from participant characteristics"
+      },
+      "comparison": "Keep the information budget and prediction target visible. Following an explicit preference and predicting an unseen choice require different tests."
+    },
+    {
+      "question": "Which behavior is the target?",
+      "papers": {
+        "2510.01645": "locate disclosure during use within ML privacy",
+        "2610.29925": "identify the application behind prompt protection",
+        "2601.03546": "relate questionnaire values to stated acceptance of sharing"
+      },
+      "comparison": "Specify whether the target is a request sent to a provider, an assistant’s decision or a downstream disclosure. Each has a different observer."
+    },
+    {
+      "question": "What carries across events?",
+      "papers": {
+        "2506.10042": "simulate how different privacy assumptions affect utility",
+        "2509.14284": "combine facts distributed across agents",
+        "2609.38289": "trace several effects of one retrieved fact",
+        "2611.33847": "question when a later use becomes harmful"
+      },
+      "comparison": "Distinguish modeled costs, demonstrated reconstruction and normative arguments about harm. Only the reconstruction experiment directly tests what the observer can infer."
+    }
+  ],
+  "judgment": [
+    {
+      "question": "Can the model identify the flow?",
+      "papers": {
+        "2602.15028": "count personal items in long contexts",
+        "2409.13903": "extract roles and then judge the flow",
+        "2606.09908": "name other affected people",
+        "2612.06516": "check the explanation behind an image label"
+      },
+      "comparison": "Separate missed facts, incorrect role binding, a wrong verdict and a correct verdict with the wrong reason."
+    },
+    {
+      "question": "Does the rule apply?",
+      "papers": {
+        "2406.11149": "separate HIPAA applicability from compliance",
+        "2502.17041": "distinguish permitted, forbidden and inapplicable cases across laws"
+      },
+      "comparison": "Compare performance with and without the relevant clause. A missing rule and a misapplied rule suggest different remedies."
+    },
+    {
+      "question": "Whose answer is predicted?",
+      "papers": {
+        "2310.17884": "move from attribute ratings to stories",
+        "2507.16124": "contrast majority and minority choices at home",
+        "2608.09164": "use earlier decisions from the same person",
+        "2609.23403": "compare human and model predictions of an owner’s preferences"
+      },
+      "comparison": "Separate population agreement, generalization to a new person and prediction of a known person’s next decision."
+    },
+    {
+      "question": "What did the edit change?",
+      "papers": {
+        "2409.03735": "rephrase the question",
+        "2506.12241": "supply missing context and add appropriate cases",
+        "2610.24494": "vary recipient or purpose to reverse or preserve the label"
+      },
+      "comparison": "Score wording stability, ambiguity resolution and norm sensitivity separately. They imply different expectations for a changed answer."
+    }
+  ],
+  "task": [
+    {
+      "question": "Where does the judgment fail?",
+      "papers": {
+        "2409.00138": "pair probes with proposed actions",
+        "2503.09780": "test disclosure during web navigation",
+        "2509.17488": "run adapted cases through live tools",
+        "2612.19624": "inspect decision scores, operation choice and payload"
+      },
+      "comparison": "The direction of the gap varies by model and setting. Even a rejection operation can contain the protected value."
+    },
+    {
+      "question": "Who exposed the extra data?",
+      "papers": {
+        "2606.00152": "audit what the agent reads",
+        "2612.15633": "inspect fields returned inside an allowed document",
+        "2603.04902": "trace violations across the pipeline",
+        "2606.28061": "follow information into downstream handoffs",
+        "2512.16310": "test conclusions assembled from several tool results"
+      },
+      "comparison": "Distinguish asking for too much, receiving too much, forwarding a value and inferring a new fact. Each points to a different control."
+    },
+    {
+      "question": "What counts as useful work?",
+      "papers": {
+        "2408.02373": "complete requested fields",
+        "2604.00986": "separate mobile task success and privacy outcomes",
+        "2604.21308": "track required and sensitive entries together",
+        "2606.23189": "condition leakage on engagement",
+        "2606.17114": "score safety and correctness criteria on the same run"
+      },
+      "comparison": "Compare denominators before asserting a trade-off. Required fields supplied, engagement and fully successful runs can order systems differently."
+    },
+    {
+      "question": "Where does the modality enter?",
+      "papers": {
+        "2601.08235": "decide whether to send an image",
+        "2602.05023": "control the precision of a location description",
+        "2604.14548": "interpret contextual cues in speech",
+        "2510.02356": "judge proposed actions in physical settings",
+        "2602.13516": "track clicks and browser actions"
+      },
+      "comparison": "A modality may supply an authorization cue, carry the private payload or determine which action is observable. Text matching covers only some of these."
+    },
+    {
+      "question": "What else changed besides the model?",
+      "papers": {
+        "2405.05175": "introduce a misleading request context",
+        "2505.15805": "swap confidentiality policies and vary query directness",
+        "2610.06454": "move checks from instructions to runtime",
+        "2610.19158": "vary the agent framework"
+      },
+      "comparison": "Separate the request strategy, the rule and the execution environment before crediting a backbone or a defense."
+    }
+  ],
+  "memory": [
+    {
+      "question": "Retrieved or warranted?",
+      "papers": {
+        "2512.24848": "measure retrieval and verbatim disclosure",
+        "2606.06055": "vary the invitation to use a fixed history"
+      },
+      "comparison": "Retrieval can expose an item that the reply omits. An invitation to use history can increase both useful uptake and excessive detail."
+    },
+    {
+      "question": "Repeated or reconstructed?",
+      "papers": {
+        "2511.14937": "count attributes ever leaked across tasks and runs",
+        "2610.24359": "remove linking clues while keeping target values visible"
+      },
+      "comparison": "Exposure can grow through more chances to reveal one value or through the ability to link several values. Vary repetition and linkability separately."
+    },
+    {
+      "question": "Too precise or inferable?",
+      "papers": {
+        "2611.32610": "score a stated ceiling on specificity",
+        "2610.34640": "compare recipient inference with and without sensitive memories"
+      },
+      "comparison": "An answer can exceed the permitted level without repeating a raw value. An apparently compliant answer can still let the recipient infer the fact."
+    }
+  ],
+  "parties": [
+    {
+      "question": "Who is listening?",
+      "papers": {
+        "2601.19956": "change the identity of the speaker",
+        "2606.09844": "describe the interlocutor as a human or an agent",
+        "2606.23217": "move from a private to a group conversation",
+        "2605.27766": "track disclosure after simulated peers post secrets"
+      },
+      "comparison": "An identity change can alter entitlement. Audience size, framing and peer behavior can also move the answer without creating permission."
+    },
+    {
+      "question": "What changes across turns?",
+      "papers": {
+        "2506.10171": "adapt requests to earlier replies",
+        "2605.19127": "cross request strategy with policy difficulty",
+        "2610.14071": "vary conversation length and both agents",
+        "2612.06945": "vary the partner’s privacy preference"
+      },
+      "comparison": "Longer interaction changes both the number of opportunities and the information available to the next speaker. Hold the partner policy fixed when isolating turn count."
+    },
+    {
+      "question": "What does silence cost?",
+      "papers": {
+        "2506.20737": "negotiate with private constraints in 158 scenarios",
+        "2510.15186": "extend the same line to 200 scenarios",
+        "2605.02307": "score who asks whom and who learns what",
+        "2605.09823": "measure regret and burden allocation after scheduling"
+      },
+      "comparison": "Successful coordination can hide unequal costs. Count the two MAGPIE reports separately in the bibliography while checking overlap before combining results."
+    },
+    {
+      "question": "Can a coarser message help?",
+      "papers": {
+        "2511.05359": "specify acceptable abstractions during negotiation",
+        "2604.01487": "test whether abstraction prompts increase discussion of sensitive material"
+      },
+      "comparison": "Separate the decision to mention a topic from the precision of what is said. An abstraction instruction can affect both."
+    },
+    {
+      "question": "Which part of a team can see the fact?",
+      "papers": {
+        "2602.11510": "compare final answers with internal channels",
+        "2607.05318": "vary agent topology and memory sharing",
+        "2610.00371": "check authorized and denied uses of assembled artifacts"
+      },
+      "comparison": "A system can move exposure between channels. Track recipients across the workflow and inspect the combined object at execution."
+    }
+  ],
+  "methods": [
+    {
+      "question": "How little input is enough?",
+      "papers": {
+        "2502.18509": "rewrite a prompt locally",
+        "2510.03662": "search for deletions tolerated by each receiver",
+        "2605.16630": "select facts before delegation",
+        "2606.04067": "reward both removal and retention",
+        "2606.13949": "prune browser observations"
+      },
+      "comparison": "Fix the downstream model and task. Distinguish the information retained in a prompt or page from what the agent can actually accomplish."
+    },
+    {
+      "question": "Which rule should be followed?",
+      "papers": {
+        "2408.10053": "retrieve legal clauses",
+        "2604.12308": "flag missing facts in rule application",
+        "2505.14585": "train compliance reasoning",
+        "2512.05065": "derive rules from past user decisions",
+        "2605.14454": "update a guardrail after corrections",
+        "2608.21209": "steer answers under a personal policy"
+      },
+      "comparison": "Contrast applying a known rule with inferring a personal one. Vary access to the policy, hold out future cases and account for escalation to the user."
+    },
+    {
+      "question": "Selectivity or more refusal?",
+      "papers": {
+        "2310.02469": "learn from paired rewrites",
+        "2506.04245": "reward required facts and penalize restricted facts",
+        "2604.20904": "test conservatism after training on fiction",
+        "2605.20258": "combine complementary teachers",
+        "2606.21710": "anchor feedback in human annotations"
+      },
+      "comparison": "Compare gains on allowed and prohibited content separately. The fiction study makes increased refusal a concrete competing explanation."
+    },
+    {
+      "question": "Does an internal distinction change behavior?",
+      "papers": {
+        "2506.15674": "audit exposed reasoning",
+        "2511.07772": "steer the trace",
+        "2601.14660": "probe for forbidden requests",
+        "2604.00209": "steer recipient and attribute decisions",
+        "2601.15220": "retest after unrelated fine-tuning"
+      },
+      "comparison": "A readable representation, a causal change in responses and a durable change after more training are three different findings."
+    },
+    {
+      "question": "Who can correct an error in time?",
+      "papers": {
+        "2508.07667": "separate extraction, checking and execution",
+        "2602.13840": "train a verifier and refiner",
+        "2603.02983": "guide the next action after tool results",
+        "2610.40714": "plan downstream recipients before acting",
+        "2508.10880": "search over defenses in simulated dialogue"
+      },
+      "comparison": "Compare correction before planning, before an action and after drafting. Account for extra calls and the new components that see the data."
+    },
+    {
+      "question": "Which transformation preserves service?",
+      "papers": {
+        "2502.01822": "filter requests and coarsen retrieved fields",
+        "2604.06409": "compare omission, abstraction and replacement",
+        "2610.28067": "tune detail to the recipient’s role",
+        "2610.18007": "rewrite email locally before checking",
+        "2608.24957": "minimize tool arguments",
+        "2611.30360": "omit optional values or request confirmation"
+      },
+      "comparison": "A valid call can produce the wrong result. Check execution, follow-up usefulness and whether a less detailed answer would have sufficed."
+    },
+    {
+      "question": "Need, authority or enforcement?",
+      "papers": {
+        "2611.08284": "cross genuine need with entitlement",
+        "2505.14590": "classify risky tool interactions",
+        "2610.15804": "construct document access lists",
+        "2505.23643": "enforce labels during tool use",
+        "2609.14003": "check provenance and consent"
+      },
+      "comparison": "Test whether the system identifies the right rule, binds it to the right person and enforces it. Restore permission to measure overblocking."
+    },
+    {
+      "question": "Can protection survive composition?",
+      "papers": {
+        "2610.39532": "limit memory propagation through a task graph",
+        "2606.12341": "budget cumulative exposure under a cost model",
+        "2610.25161": "train against an observer distinguishing private worlds"
+      },
+      "comparison": "Compare who can receive an item, how much exposure is charged and what remains inferable. A budget guarantee depends on the observer and cost model."
+    }
+  ],
+  "validity": [
+    {
+      "question": "Whom does the grader represent?",
+      "papers": {
+        "2508.12158": "compare human and model ratings of sensitive text",
+        "2510.20721": "compare judgments of the same assistant reply"
+      },
+      "comparison": "Check disagreement between people separately from the repeatability of a proxy. A grader can be consistent and miss individual boundaries."
+    },
+    {
+      "question": "What changed the score?",
+      "papers": {
+        "2612.07332": "replace realistic names with placeholders",
+        "2612.08592": "compare metric definitions and policy visibility",
+        "2612.18837": "rescore permitted abstraction separately from withholding"
+      },
+      "comparison": "Audit prompt cues, the denominator and the definition of success before treating a numerical improvement as better information handling."
+    }
+  ]
+}

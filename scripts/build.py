@@ -217,8 +217,9 @@ def main():
     intro = (ROOT / "README.md").read_text()
     require(intro.count(MARKER) == 1, "Expected exactly one index marker")
     audit = json.loads((ROOT / "evaluation/field_changes.json").read_text())
+    groups = json.loads((ROOT / "papers/reading_map.json").read_text())
     overview = refresh_overview(intro.partition(MARKER)[0], papers, benches,
-                                guidance_table(methods), audit)
+                                guidance_table(methods), audit, groups)
     for paper, version, page in re.findall(
             r"https://arxiv.org/(?:abs|pdf)/(\d{4}\.\d+)(v\d+)?(?:#page=(\d+))?\)", overview):
         require(paper in papers and papers[paper]["version"] == paper + version,

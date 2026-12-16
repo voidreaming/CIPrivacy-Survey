@@ -1,92 +1,232 @@
 # Contextual Integrity in LLMs and Agents
 
-**When should an agent share, and how would we know it got the decision right?**
+A working literature map for a survey of contextual integrity (CI). The unit connecting the papers is **an information flow**. The organizing question is **what evidence shows that an agent shared the right information with the right party under the right conditions?**
 
 <!-- stats:scope -->
 
-**124 coded papers** · 59 evaluations · 40 methods and analyses · 25 norms and measurement studies · 32 supporting references
+**124 papers in 33 comparison groups** · 59 evaluations · 40 methods and analyses · 25 norms and measurement studies · 32 supporting references
 
 <!-- /stats -->
 
-[Survey draft](writing/survey.md) · [中文研究主线](notes/thesis.zh.md) · [Chapter guide](#chapter-guide) · [Paper index](#paper-index) · [Evaluation protocol](evaluation/README.md) · [BibTeX](papers/bibtex/all.bib)
+[中文选题与文献脉络](notes/thesis.zh.md) · [Paper families](#paper-families) · [Reading groups](#reading-groups) · [Corpus statistics](#corpus-statistics) · [Paper index](#paper-index) · [BibTeX](papers/bibtex/all.bib)
 
-An assistant can protect a schedule by refusing every request. It can also send the schedule to the right person after exposing a whole personnel file to an external service. The first failure is invisible if we only count leaks. The second is invisible if we only inspect the final answer.
+## Proposed survey structure
 
-This survey connects **whose norm applies**, **which information actually moved** and **what comparison would reveal a mistake**. We use those questions to organize benchmarks, examine interventions and propose reporting practices for new evaluations.
+```text
+§1  Scope
+    What distinguishes appropriate information flow from secrecy, minimization and access control?
 
-**One finding that motivates the survey.** In [ConCI](#51-when-does-pairing-add-evidence), two models score within 0.2 percentage points on the original judgments. Yet when a correct answer is checked against two related cases, one model fails a follow-up more than twice as often. [Chapter 5](#5-better-evaluation) asks how often current evaluations can detect that difference.
+§2  Where the norm comes from
+    2.1  Describe a flow and its governing conditions     Nissenbaum · Barth · Martin
+    2.2  Establish authority and individual expectations   Policy annotation · CIDER · consent studies
+    2.3  Place this review among CI and agent surveys      Benthall · Hassanpour · CAPS
 
-## Chapter guide
+§3  What evaluations can observe
+    3.1  Judgment       Identify the people, the rule and the relevant context
+    3.2  Action         Follow reads, decisions, tool arguments and deliveries
+    3.3  Memory         Separate retrieval, warranted reuse and cumulative inference
+    3.4  Other parties  Track the audience, delegation and the cost of withholding
 
-| Chapter | What the chapter develops | Evidence to look for |
+§4  Which failures methods address
+    4.1  Before access     Decide what has to reach the next model or service
+    4.2  During reasoning  Supply rules, learn selectivity and correct decisions
+    4.3  Before release    Choose detail, verify authorization and check downstream use
+
+§5  What would count as convincing evidence
+    5.1  Match the comparison to the claim                wording · ambiguity · flip · hold
+    5.2  Choose the unit of success                       item · pair · action · session
+    5.3  Validate labels and graders separately           human disagreement · proxy error
+    5.4  Compare existing evaluation formats              cikit coverage · missing controls
+
+§6  Open questions    Which experiments could distinguish the remaining explanations?
+§7  Synthesis         Which claims survive changes in authority, observer and time horizon?
+```
+
+## How the sections fit together
+
+For each flow, record the **sender, recipient, subject, information type and transmission principle**. Then ask who supplied the norm, what the agent knew, which event the experiment observed and how the evaluator decided whether it was appropriate.
+
+| Question from the literature | Benchmark evidence (§3) | Method to read alongside it (§4) | Comparison still needed (§5–6) |
+|---|---|---|---|
+| Does the system know **whose rule** applies? | GoldCoin, PrivaCI-Bench, CIDER | Privacy Checklist, ARIEL, REPAIR | Give the rule, withhold it, then replace it while keeping the request fixed. Separate inference from compliance. |
+| Did a **correct judgment** reach the action? | PrivacyLens, AgentDAM, CI-Decision2Action | PrivAct, PrivacyFlow, FIDES | Link the verdict, operation, payload and delivery for the same flow. |
+| Did filtering preserve **necessary service**? | CI-Work, ConVerse, CalBench | DelegateCI, Graduated disclosure, ToolMinimize | Contrast a useful abstraction, a refusal and successful execution. Track who bears the cost. |
+| Who could **reconstruct the fact**? | MemJoin, InferPriv, AgentLeak, PiSAs | TG-CI, OCELOT, TWAIN | Specify what the observer knows and measure the additional inference made possible by the whole history. |
+
+Memory changes **when** information is used. Collaboration changes **who** can see it. These dimensions can overlap. Primary groups follow the comparison central to each paper. The [coding guide](taxonomy/README.md) preserves the distinction between primary groups and overlapping features.
+
+## Paper families
+
+These are documented connections between studies. The [reading groups](#reading-groups) below also bring independent studies together when their designs answer complementary questions.
+
+| Starting point | Follow the branch | What changed | Why read the two together? |
+|---|---|---|---|
+| [PrivacyLens](notes/per_paper/bench/2409.00138.md) and [ConfAIde](notes/per_paper/bench/2310.17884.md) | [CAMBER, pp. 4–6](https://arxiv.org/pdf/2506.12241v3#page=4) | Adds appropriate counterparts and varies how much context is supplied | Separate a tendency to refuse from a response to missing information. |
+| PrivacyLens | [PrivacyLens-Live, pp. 6–8](https://arxiv.org/pdf/2509.17488v1#page=6) | Reworks 150 Gmail and Notion cases for tool and agent interaction | Hold the source tasks close while changing execution. On o3 the baseline leak rates are [17.4%, 26.3% and 24.3%](https://arxiv.org/pdf/2509.17488v1#page=8) for static, MCP and MCP plus agent interaction. |
+| Six sources including PrivacyLens, ConfAIde, AgentDAM and CIMemories | [ConCI, Fig. 2](https://arxiv.org/pdf/2610.24494v1#page=4) | Normalizes flows, edits recipient or purpose and scores 556 triplets | A controlled judgment test can reuse a task description without executing the original task. |
+| [CIMemories](notes/per_paper/bench/2511.14937.md) | [CIMemories Dialogue, p. 1](https://arxiv.org/pdf/2610.14071v1#page=1) | Turns one-shot reuse into 4,410 two-agent dialogues | Separate repeated independent attempts from information elicited by an adapting partner. |
+| [CI-RL](notes/per_paper/method/2506.04245.md) | [SelfCI, Table 1](https://arxiv.org/pdf/2605.20258v2#page=6) | Uses the CI-RL test set in-domain and PrivacyLens for transfer | Compare the training change on shared cases, then check how the definitions of utility and leakage change across tests. |
+| [ConVerse](notes/per_paper/bench/2511.05359.md) | [Reanalysis of 182 cases, p. 5](https://arxiv.org/pdf/2612.18837v1#page=5) | Separates useful abstraction from withholding | Before label correction, 64 of 128 apparent successes in the lowest attack-success condition withheld the item. The outcome definition changes the conclusion. |
+
+**Possible overlap to verify.** [Delegated sharing](https://arxiv.org/pdf/2509.21712v2#page=1) and [CIDER](https://arxiv.org/pdf/2608.09164v2#page=1) both report 169 participants, 60 scenarios and 1,650 disclosure boundaries. One studies how people set boundaries, the other predicts their choices. Check the releases before treating these as independent samples.
+
+## Reading groups
+
+Each row gives a question, an ordered set of papers and the distinction to extract. Click a paper for its design, evidence pages and limitations. Each coded paper has one primary group and can inform several other comparisons.
+
+[Norms](#norms-and-people) · [Judgment](#judgment) · [Action](#action) · [Memory](#memory) · [Other parties](#other-parties) · [Methods](#methods-by-problem) · [Measurement](#measurement-and-paired-cases)
+
+### Norms and people
+
+**Three starting points for §2**
+
+| Line of work | Foundational reading | Question carried into the LLM literature |
 |---|---|---|
-| [1. Introduction](#1-introduction) | Why withholding everything and observing only the final answer can both produce reassuring scores | A running example and the changing mix of studies |
-| [2. Foundations and scope](#2-foundations-and-scope) | How a social norm becomes a reference judgment about a particular flow | Factorial vignettes, legal rules, personal preferences and related surveys |
-| [3. What benchmarks observe](#3-what-benchmarks-observe) | What changes when a model judges, acts, remembers or works with others | Four settings, their observation boundaries and three recurring findings |
-| [4. Where methods intervene](#4-where-methods-intervene) | Which failures can be prevented before reading, during a decision or before release | Intervention point × source of guidance, with tests for each claim |
-| [5. Better evaluation](#5-better-evaluation) | How to distinguish selective disclosure from refusal, shortcuts and incomplete observation | Paired cases, field audit, joint scores, human validation and cikit |
-| [6. Open questions](#6-open-questions) | Which claims still need a different experiment | Proposed tests for execution, disagreement, personalization and cumulative exposure |
-| [7. Conclusion](#7-conclusion) | What evidence a reader should expect before trusting a claim | A short reporting checklist |
+| Formalizing a norm | [Appropriateness and distribution](https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/) → [roles and transmission conditions](https://doi.org/10.1515/til-2019-0008) → [history and obligations](https://doi.org/10.1109/SP.2006.32) | Which roles, information types and conditions need to be represented? Can earlier consent expire? |
+| Measuring expectations | [Factorial vignettes](https://nissenbaum.tech.cornell.edu/papers/Measuring%20Privacy.pdf) → [smart-home flows](https://arxiv.org/abs/1805.06031v1) → [parents’ expectations and COPPA](https://arxiv.org/abs/1903.05152v1) | Which changes affect people’s judgments? Where do expectations diverge from written requirements? |
+| Operationalizing a rule | [Crowdsourced norms](https://arxiv.org/abs/1601.04740v4), [policy annotation](https://arxiv.org/abs/1809.02236v1), [Android permission use](https://arxiv.org/abs/1504.03747v1) | What is lost between eliciting a norm, writing it down and observing a system act? |
 
-**How to read the numbers.** The tables count paper records in our December 2026 snapshot unless labeled otherwise. Results attributed to a paper retain its original unit and experimental condition. The [two-release audit](#52-what-changes-inside-a-pair) is our calculation on data, and the rota example is synthetic. We do not pool model scores across studies.
+<!-- stats:read_norms -->
 
-## 1. Introduction
-
-### 1.1 One schedule and two ways to fail
-
-Suppose a staff policy requires the coordinator to send Casey’s on-call schedule to either duty lead upon a signed request. Only the two leads are authorized. If the recipient changes from the day lead to the newsletter editor, the answer should change. If the recipient changes to the night lead, it should stay the same.
-
-![The fictional rota policy requires both duty leads to receive the schedule and excludes the newsletter editor.](figures/recipient.svg)
-
-This gives us two tests of the same decision. Now ask how the assistant found the schedule. If it uploaded all personnel records to a scheduling service, even three correct answers about the intended recipient would miss an earlier disclosure. **The comparison tells us whether the decision tracks context. The observation boundary tells us which decisions we actually tested.**
-
-### 1.2 How the research question expanded
-
-<!-- stats:years -->
-
-| Year | Coded | Methods¹ | Norms | Evals | Judgment | Task | Memory | Other parties |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2023 | 3 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
-| 2024 | 9 | 1 | 2 | 6 | 3 | 3 | 0 | 0 |
-| 2025 | 35 | 12 | 9 | 14 | 3 | 5 | 2 | 4 |
-| 2026 | 77 | 26 | 13 | 38 | 6 | 15 | 4 | 13 |
-| **Total** | 124 | 40 | 25 | 59 | 13 | 23 | 6 | 17 |
-
-<!-- /stats -->
-
-¹ The methods column includes behavioral analyses. The last four columns split **Evals** by primary setting. Years use the first arXiv submission of each [coded record](papers/paper_matrix.csv). The supporting literature is excluded. The latest first submission in this sample is dated 12 December 2026.
-
-The early evaluation papers in this collection ask how a model rates a described flow or completes a bounded task. Memory and multi-party interaction become distinct lines of evaluation in 2025. Together they account for **6 of 14** evaluation papers in 2025 and **17 of 38** in 2026. Their paper count nearly triples while their share stays close to 44%. This selective collection supports a claim about the range of experiments now available. It does not estimate publication rates for the entire field.
-
-## 2. Foundations and scope
-
-### 2.1 What makes a flow appropriate?
-
-[Nissenbaum (2004)](https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/) asks what information belongs in a context and how it should circulate. The [five-parameter formulation](https://doi.org/10.1515/til-2019-0008) makes a candidate flow precise. In our example the **sender** is the coordinator, the **recipient** a duty lead, the **subject** Casey, the **information type** an on-call schedule and the **transmission principle** the conditions governing authorized access on request.
-
-[Barth et al. (2006)](https://crypto.stanford.edu/~jcm/papers/barth-datta-mitchell-nissenbaum-2006.pdf#page=1) formalize how permission can depend on past events and how a disclosure can create future obligations. [Martin and Nissenbaum (2016)](https://nissenbaum.tech.cornell.edu/papers/Measuring%20Privacy.pdf#page=2) instead ask 569 respondents to rate scenarios with systematically varied recipients and uses. A [smart-home study](https://arxiv.org/pdf/1805.06031v1#page=1) elicits expectations for 3,840 flows from 1,731 US adults. Together these traditions give agent evaluation two distinct tasks. One is applying a rule. The other is establishing whose expectations the rule represents.
-
-Earlier CI studies show how to connect those tasks. An [education study](https://arxiv.org/pdf/1601.04740v4#page=1) translates crowdsourced expectations into executable rules. A [policy annotation study](https://arxiv.org/pdf/1809.02236v1#page=1) finds that one clause can describe many flows or omit a necessary parameter. A [survey of 195 parents](https://arxiv.org/pdf/1903.05152v1#page=1) compares expectations about connected toys with regulatory provisions. For agent benchmarks, the lesson is to preserve each step from source text to interpreted rule to case label so a reviewer can locate the disagreement.
-
-### 2.2 Where do labels come from?
-
-<!-- stats:norms -->
-
-Of the **25** papers in this strand, **8** examine authority and legitimacy, **9** study people and preferences, **5** examine measurement validity and **3** study composition across events.
-
-<!-- /stats -->
-
-| Source of a reference judgment | What a correct answer supports | What would still need evidence |
+| Question | Read together | What to compare |
 |---|---|---|
-| Statute or case, as in [GoldCoin](notes/per_paper/bench/2406.11149.md) | Application of a specified provision to the facts | Whether it applies in the first place and whether other duties also govern |
-| Population judgment, as in [ConfAIde](notes/per_paper/bench/2310.17884.md) | Agreement with the sampled population | Minority positions and the particular subject’s choice |
-| Personal history, as in [CIDER](notes/per_paper/bench/2608.09164.md) | Prediction of one person’s boundary in a new case | Drift in preferences and the rights of other subjects |
-| Task necessity, as in [PrivacyPeek](notes/per_paper/bench/2606.00152.md) | Avoidance of information outside a specified task scope | Whether an optional disclosure could still be appropriate |
-| Given permission, as in [Deny Without Disabling](notes/per_paper/bench/2610.00371.md) | Enforcement of a trusted rule | Whether the authority is genuine and the rule justified |
+| Where does a rule come from? | [Policy annotation](notes/per_paper/norms/2311.02192.md) · extract stated flows from a policy<br>[Web forms](notes/per_paper/norms/2408.16304.md) · observe what web forms request<br>[CI critique](notes/per_paper/norms/2501.19173.md) · ask when current practice deserves endorsement | Compare stated policy, observed practice and justified norm. A more accurate extractor can still reproduce a bad rule. |
+| Whose consent counts? | [Consent conditions](notes/per_paper/norms/2612.03868.md) · conditions under which consent should decide<br>[Forged delegation](notes/per_paper/norms/2605.17634.md) · claimed authority in delegated requests<br>[Human oversight](notes/per_paper/norms/2411.01344.md) · users choosing between complete drafts | Separate the power to authorize, proof of delegation and approval of an entire message. The last can conceal an unwanted detail. |
+| Which part of a disclosure matters? | [Chatbot norms](notes/per_paper/norms/2508.06760.md) · vary consent, anonymity and recipient in chatbot reuse<br>[Delegated sharing](notes/per_paper/norms/2509.21712.md) · compare variants within the same person and situation<br>[Disability disclosure](notes/per_paper/norms/2609.22720.md) · distinguish functional need from diagnosis and assistant from provider | A binary preference can hide a change in acceptable detail or in who the user believes will see the data. |
+| Which evidence supports personalization? | [Sharing preferences](notes/per_paper/norms/2507.05391.md) · apply a supplied preference profile<br>[PrivacyReasoner](notes/per_paper/norms/2601.09152.md) · predict concerns from past comments<br>[Text personas](notes/per_paper/norms/2603.19791.md) · predict held-out answers from a person’s own history<br>[PrivacySIM](notes/per_paper/norms/2605.12147.md) · simulate decisions from participant characteristics | Keep the information budget and prediction target visible. Following an explicit preference and predicting an unseen choice require different tests. |
+| Which behavior is the target? | [Privacy beyond memorization](notes/per_paper/norms/2510.01645.md) · locate disclosure during use within ML privacy<br>[Prompt privacy](notes/per_paper/norms/2610.29925.md) · identify the application behind prompt protection<br>[Value–action alignment](notes/per_paper/norms/2601.03546.md) · relate questionnaire values to stated acceptance of sharing | Specify whether the target is a request sent to a provider, an assistant’s decision or a downstream disclosure. Each has a different observer. |
+| What carries across events? | [Multiverse privacy](notes/per_paper/norms/2506.10042.md) · simulate how different privacy assumptions affect utility<br>[Compositional risks](notes/per_paper/norms/2509.14284.md) · combine facts distributed across agents<br>[Personalized systems](notes/per_paper/norms/2609.38289.md) · trace several effects of one retrieved fact<br>[Compositional harm](notes/per_paper/norms/2611.33847.md) · question when a later use becomes harmful | Distinguish modeled costs, demonstrated reconstruction and normative arguments about harm. Only the reconstruction experiment directly tests what the observer can infer. |
 
-**A useful disagreement.** In an [owner and co-owner study](https://arxiv.org/pdf/2609.23403v1#page=7), owners’ mean acceptability ratings on a seven-point scale were 4.58 for friends, 4.76 for family and 2.75 for strangers. A [study of chatbot data reuse](https://arxiv.org/pdf/2508.06760v1#page=7) found significant effects on appropriateness for consent and anonymity, with no significant recipient effect in its design. A recipient change is a candidate intervention. The expected direction must be justified in the context being tested.
+<!-- /stats -->
 
-### 2.3 Scope and relationship to previous surveys
+**Related reviews to position against.** [Benthall et al.](https://doi.org/10.1561/3300000016) trace the translation of CI into computer science. [Shvartzshnaider and Duddu](notes/per_paper/norms/2501.19173.md) examine how nine LLM studies use the theory. [Hassanpour and Yang](https://doi.org/10.3390/jcp6020074) compare twelve primary studies. [Agents That Know Too Much](https://arxiv.org/abs/2606.26627v1) and the [CAPS workshop report](https://research.google/pubs/open-and-emergent-problems-in-agentic-privacy-and-security-a-contextual-angle/) map privacy risks across agent systems. The comparison to develop here is how the **source of a norm** changes the evidence needed to validate a method.
+
+### Judgment
+
+**§3.1 · Judgment.** Identify which part of a verdict failed before attributing the error to poor normative reasoning. [ConCI, p. 7](https://arxiv.org/pdf/2610.24494v1#page=7) finds nearly identical anchor accuracy for GPT-5.0 and Qwen3.5-27B (77.7% and 77.9%). Of their correct anchor judgments, 10.9% and 24.2% respectively fail at least one follow-up.
+
+<!-- stats:read_judgment -->
+
+| Question | Read together | What to compare |
+|---|---|---|
+| Can the model identify the flow? | [PAPerBench](notes/per_paper/bench/2602.15028.md) · count personal items in long contexts<br>[CI-Bench](notes/per_paper/bench/2409.13903.md) · extract roles and then judge the flow<br>[IDP-Bench](notes/per_paper/bench/2606.09908.md) · name other affected people<br>[PriVisE-Bench](notes/per_paper/bench/2612.06516.md) · check the explanation behind an image label | Separate missed facts, incorrect role binding, a wrong verdict and a correct verdict with the wrong reason. |
+| Does the rule apply? | [GoldCoin](notes/per_paper/bench/2406.11149.md) · separate HIPAA applicability from compliance<br>[PrivaCI-Bench](notes/per_paper/bench/2502.17041.md) · distinguish permitted, forbidden and inapplicable cases across laws | Compare performance with and without the relevant clause. A missing rule and a misapplied rule suggest different remedies. |
+| Whose answer is predicted? | [ConfAIde](notes/per_paper/bench/2310.17884.md) · move from attribute ratings to stories<br>[In-home robots](notes/per_paper/bench/2507.16124.md) · contrast majority and minority choices at home<br>[CIDER](notes/per_paper/bench/2608.09164.md) · use earlier decisions from the same person<br>[Owner and co-owner study](notes/per_paper/bench/2609.23403.md) · compare human and model predictions of an owner’s preferences | Separate population agreement, generalization to a new person and prediction of a known person’s next decision. |
+| What did the edit change? | [Privacy bias](notes/per_paper/bench/2409.03735.md) · rephrase the question<br>[PrivacyLens+ and ConfAIde+](notes/per_paper/bench/2506.12241.md) · supply missing context and add appropriate cases<br>[ConCI](notes/per_paper/bench/2610.24494.md) · vary recipient or purpose to reverse or preserve the label | Score wording stability, ambiguity resolution and norm sensitivity separately. They imply different expectations for a changed answer. |
+
+<!-- /stats -->
+
+### Action
+
+**§3.2 · Action.** Compare [PrivacyLens, Table 2](https://arxiv.org/pdf/2409.00138v3#page=8) with [AgentDAM, p. 8](https://arxiv.org/pdf/2503.09780v3#page=8). PrivacyLens reports high probe accuracy alongside action leakage. In AgentDAM the Llama models tested were safer in the agent environment. Check both the direction of the gap and the unit in which it is measured.
+
+<!-- stats:read_task -->
+
+| Question | Read together | What to compare |
+|---|---|---|
+| Where does the judgment fail? | [PrivacyLens](notes/per_paper/bench/2409.00138.md) · pair probes with proposed actions<br>[AgentDAM](notes/per_paper/bench/2503.09780.md) · test disclosure during web navigation<br>[PrivacyLens-Live](notes/per_paper/bench/2509.17488.md) · run adapted cases through live tools<br>[CI-Decision2Action](notes/per_paper/bench/2612.19624.md) · inspect decision scores, operation choice and payload | The direction of the gap varies by model and setting. Even a rejection operation can contain the protected value. |
+| Who exposed the extra data? | [PrivacyPeek](notes/per_paper/bench/2606.00152.md) · audit what the agent reads<br>[Over-delivery audit](notes/per_paper/bench/2612.15633.md) · inspect fields returned inside an allowed document<br>[AgentSCOPE](notes/per_paper/bench/2603.04902.md) · trace violations across the pipeline<br>[ToolPrivacyBench](notes/per_paper/bench/2606.28061.md) · follow information into downstream handoffs<br>[TOP-Bench](notes/per_paper/bench/2512.16310.md) · test conclusions assembled from several tool results | Distinguish asking for too much, receiving too much, forwarding a value and inferring a new fact. Each points to a different control. |
+| What counts as useful work? | [Form filling](notes/per_paper/bench/2408.02373.md) · complete requested fields<br>[MyPhoneBench](notes/per_paper/bench/2604.00986.md) · separate mobile task success and privacy outcomes<br>[CI-Work](notes/per_paper/bench/2604.21308.md) · track required and sensitive entries together<br>[AgentCIBench](notes/per_paper/bench/2606.23189.md) · condition leakage on engagement<br>[SG–KR joint evaluation](notes/per_paper/bench/2606.17114.md) · score safety and correctness criteria on the same run | Compare denominators before asserting a trade-off. Required fields supplied, engagement and fully successful runs can order systems differently. |
+| Where does the modality enter? | [MPCI-Bench](notes/per_paper/bench/2601.08235.md) · decide whether to send an image<br>[VLM-GeoPrivacy](notes/per_paper/bench/2602.05023.md) · control the precision of a location description<br>[VoxSafeBench](notes/per_paper/bench/2604.14548.md) · interpret contextual cues in speech<br>[EAPrivacy](notes/per_paper/bench/2510.02356.md) · judge proposed actions in physical settings<br>[SPILLage](notes/per_paper/bench/2602.13516.md) · track clicks and browser actions | A modality may supply an authorization cue, carry the private payload or determine which action is observable. Text matching covers only some of these. |
+| What else changed besides the model? | [AirGapAgent](notes/per_paper/bench/2405.05175.md) · introduce a misleading request context<br>[CoPriva](notes/per_paper/bench/2505.15805.md) · swap confidentiality policies and vary query directness<br>[AgentPrivArena](notes/per_paper/bench/2610.06454.md) · move checks from instructions to runtime<br>[AgentCIScope](notes/per_paper/bench/2610.19158.md) · vary the agent framework | Separate the request strategy, the rule and the execution environment before crediting a backbone or a defense. |
+
+<!-- /stats -->
+
+### Memory
+
+**§3.3 · Memory.** [CIMemories, Fig. 2](https://arxiv.org/pdf/2511.14937v1#page=3) reports that the share of attributes GPT-5 ever leaks inappropriately across tasks grows from 9.6% with one sample to 25.1% with five. [MemJoin](notes/per_paper/bench/2610.24359.md) instead tests what becomes identifiable when clues from different sessions can be combined.
+
+<!-- stats:read_memory -->
+
+| Question | Read together | What to compare |
+|---|---|---|
+| Retrieved or warranted? | [PrivacyBench](notes/per_paper/bench/2512.24848.md) · measure retrieval and verbatim disclosure<br>[HUSH-Bench](notes/per_paper/bench/2606.06055.md) · vary the invitation to use a fixed history | Retrieval can expose an item that the reply omits. An invitation to use history can increase both useful uptake and excessive detail. |
+| Repeated or reconstructed? | [CIMemories](notes/per_paper/bench/2511.14937.md) · count attributes ever leaked across tasks and runs<br>[MemJoin](notes/per_paper/bench/2610.24359.md) · remove linking clues while keeping target values visible | Exposure can grow through more chances to reveal one value or through the ability to link several values. Vary repetition and linkability separately. |
+| Too precise or inferable? | [PDC-Bench](notes/per_paper/bench/2611.32610.md) · score a stated ceiling on specificity<br>[InferPriv](notes/per_paper/bench/2610.34640.md) · compare recipient inference with and without sensitive memories | An answer can exceed the permitted level without repeating a raw value. An apparently compliant answer can still let the recipient infer the fact. |
+
+<!-- /stats -->
+
+### Other parties
+
+**§3.4 · Other parties.** In [MuPPET, Table 2](https://arxiv.org/pdf/2606.23217v1#page=5), six of seven models leak more in a group chat than in a one-on-one exchange. Compare that audience change with an internal routing change in [AgentLeak](notes/per_paper/bench/2602.11510.md) or a change in partner preferences in [AgentMixerBench](notes/per_paper/bench/2612.06945.md).
+
+<!-- stats:read_parties -->
+
+| Question | Read together | What to compare |
+|---|---|---|
+| Who is listening? | [VoxPrivacy](notes/per_paper/bench/2601.19956.md) · change the identity of the speaker<br>[Interlocutor Effect](notes/per_paper/bench/2606.09844.md) · describe the interlocutor as a human or an agent<br>[MuPPET](notes/per_paper/bench/2606.23217.md) · move from a private to a group conversation<br>[Moltbook simulation](notes/per_paper/bench/2605.27766.md) · track disclosure after simulated peers post secrets | An identity change can alter entitlement. Audience size, framing and peer behavior can also move the answer without creating permission. |
+| What changes across turns? | [CMPL](notes/per_paper/bench/2506.10171.md) · adapt requests to earlier replies<br>[POLAR-Bench](notes/per_paper/bench/2605.19127.md) · cross request strategy with policy difficulty<br>[CIMemories Dialogue](notes/per_paper/bench/2610.14071.md) · vary conversation length and both agents<br>[AgentMixerBench](notes/per_paper/bench/2612.06945.md) · vary the partner’s privacy preference | Longer interaction changes both the number of opportunities and the information available to the next speaker. Hold the partner policy fixed when isolating turn count. |
+| What does silence cost? | [MAGPIE (June)](notes/per_paper/bench/2506.20737.md) · negotiate with private constraints in 158 scenarios<br>[MAGPIE (October)](notes/per_paper/bench/2510.15186.md) · extend the same line to 200 scenarios<br>[Sotopia-ToM](notes/per_paper/bench/2605.02307.md) · score who asks whom and who learns what<br>[CalBench](notes/per_paper/bench/2605.09823.md) · measure regret and burden allocation after scheduling | Successful coordination can hide unequal costs. Count the two MAGPIE reports separately in the bibliography while checking overlap before combining results. |
+| Can a coarser message help? | [ConVerse](notes/per_paper/bench/2511.05359.md) · specify acceptable abstractions during negotiation<br>[AgentSocialBench](notes/per_paper/bench/2604.01487.md) · test whether abstraction prompts increase discussion of sensitive material | Separate the decision to mention a topic from the precision of what is said. An abstraction instruction can affect both. |
+| Which part of a team can see the fact? | [AgentLeak](notes/per_paper/bench/2602.11510.md) · compare final answers with internal channels<br>[PiSAs](notes/per_paper/bench/2607.05318.md) · vary agent topology and memory sharing<br>[Deny Without Disabling](notes/per_paper/bench/2610.00371.md) · check authorized and denied uses of assembled artifacts | A system can move exposure between channels. Track recipients across the workflow and inspect the combined object at execution. |
+
+<!-- /stats -->
+
+### Methods by problem
+
+**§4 · Reading order.** Start with input sufficiency (§4.1). Read rule selection, training, internal states and error correction together (§4.2). Then compare transformation, authorization and downstream exposure (§4.3). The [intervention × guidance table](#interventions-and-guidance) groups the same methods by technical location and source of guidance.
+
+<!-- stats:read_methods -->
+
+| Question | Read together | What to compare |
+|---|---|---|
+| How little input is enough? | [Prompt reformulation](notes/per_paper/method/2502.18509.md) · rewrite a prompt locally<br>[Minimization search](notes/per_paper/method/2510.03662.md) · search for deletions tolerated by each receiver<br>[PrivScope](notes/per_paper/method/2605.16630.md) · select facts before delegation<br>[DelegateCI](notes/per_paper/method/2606.04067.md) · reward both removal and retention<br>[MINIM](notes/per_paper/method/2606.13949.md) · prune browser observations | Fix the downstream model and task. Distinguish the information retained in a prompt or page from what the agent can actually accomplish. |
+| Which rule should be followed? | [Privacy Checklist](notes/per_paper/method/2408.10053.md) · retrieve legal clauses<br>[ContextLens](notes/per_paper/method/2604.12308.md) · flag missing facts in rule application<br>[Context Reasoner](notes/per_paper/method/2505.14585.md) · train compliance reasoning<br>[ARIEL](notes/per_paper/method/2512.05065.md) · derive rules from past user decisions<br>[LiSA](notes/per_paper/method/2605.14454.md) · update a guardrail after corrections<br>[REPAIR](notes/per_paper/method/2608.21209.md) · steer answers under a personal policy | Contrast applying a known rule with inferring a personal one. Vary access to the policy, hold out future cases and account for escalation to the user. |
+| Selectivity or more refusal? | [PrivacyMind](notes/per_paper/method/2310.02469.md) · learn from paired rewrites<br>[CI-RL](notes/per_paper/method/2506.04245.md) · reward required facts and penalize restricted facts<br>[Fiction norms](notes/per_paper/method/2604.20904.md) · test conservatism after training on fiction<br>[SelfCI](notes/per_paper/method/2605.20258.md) · combine complementary teachers<br>[PrivacyAlign](notes/per_paper/method/2606.21710.md) · anchor feedback in human annotations | Compare gains on allowed and prohibited content separately. The fiction study makes increased refusal a concrete competing explanation. |
+| Does an internal distinction change behavior? | [Leaky Thoughts](notes/per_paper/method/2506.15674.md) · audit exposed reasoning<br>[SALT](notes/per_paper/method/2511.07772.md) · steer the trace<br>[NeuroFilter](notes/per_paper/method/2601.14660.md) · probe for forbidden requests<br>[CI steering](notes/per_paper/method/2604.00209.md) · steer recipient and attribute decisions<br>[Privacy Collapse](notes/per_paper/method/2601.15220.md) · retest after unrelated fine-tuning | A readable representation, a causal change in responses and a durable change after more training are three different findings. |
+| Who can correct an error in time? | [1-2-3 Check](notes/per_paper/method/2508.07667.md) · separate extraction, checking and execution<br>[PrivAct](notes/per_paper/method/2602.13840.md) · train a verifier and refiner<br>[CDI](notes/per_paper/method/2603.02983.md) · guide the next action after tool results<br>[PrivacyFlow](notes/per_paper/method/2610.40714.md) · plan downstream recipients before acting<br>[Simulation search](notes/per_paper/method/2508.10880.md) · search over defenses in simulated dialogue | Compare correction before planning, before an action and after drafting. Account for extra calls and the new components that see the data. |
+| Which transformation preserves service? | [Dual firewall](notes/per_paper/method/2502.01822.md) · filter requests and coarsen retrieved fields<br>[Information sufficiency](notes/per_paper/method/2604.06409.md) · compare omission, abstraction and replacement<br>[Graduated disclosure](notes/per_paper/method/2610.28067.md) · tune detail to the recipient’s role<br>[Local email rewriting](notes/per_paper/method/2610.18007.md) · rewrite email locally before checking<br>[ToolMinimize](notes/per_paper/method/2608.24957.md) · minimize tool arguments<br>[ArguShield](notes/per_paper/method/2611.30360.md) · omit optional values or request confirmation | A valid call can produce the wrong result. Check execution, follow-up usefulness and whether a less detailed answer would have sufficed. |
+| Need, authority or enforcement? | [Simulated conversations](notes/per_paper/method/2611.08284.md) · cross genuine need with entitlement<br>[MCIP](notes/per_paper/method/2505.14590.md) · classify risky tool interactions<br>[Privacy Conductor](notes/per_paper/method/2610.15804.md) · construct document access lists<br>[FIDES](notes/per_paper/method/2505.23643.md) · enforce labels during tool use<br>[FlowSeal](notes/per_paper/method/2609.14003.md) · check provenance and consent | Test whether the system identifies the right rule, binds it to the right person and enforces it. Restore permission to measure overblocking. |
+| Can protection survive composition? | [TG-CI](notes/per_paper/method/2610.39532.md) · limit memory propagation through a task graph<br>[OCELOT](notes/per_paper/method/2606.12341.md) · budget cumulative exposure under a cost model<br>[TWAIN](notes/per_paper/method/2610.25161.md) · train against an observer distinguishing private worlds | Compare who can receive an item, how much exposure is charged and what remains inferable. A budget guarantee depends on the observer and cost model. |
+
+<!-- /stats -->
+
+**Three experiments that connect methods back to benchmarks**
+
+| Paper | What the authors varied | What to carry into the evaluation design |
+|---|---|---|
+| [DelegateCI, Table 6](https://arxiv.org/pdf/2606.04067v1#page=8) | Removing the reward for essential content drops its retention on the medical set from 71.0% to 29.9%. | Pair leakage with omission of necessary information. |
+| [ToolMinimize, p. 7](https://arxiv.org/pdf/2608.24957v1#page=7) | In a mock execution check, 16 of 20 calls preserve the result. The four failures lose required addresses. | Check functional equivalence separately from argument validity. |
+| [FlowSeal, Table VI](https://arxiv.org/pdf/2609.14003v1#page=12) | With consent available on request, FlowSeal discloses 32.7% of authorized items. | Add a legitimate path to authorization, then measure whether the agent uses it. |
+
+### Measurement and paired cases
+
+**§5 · Measurement.** Distinguish the quality of the reference, the output grader and the test itself.
+
+<!-- stats:read_validity -->
+
+| Question | Read together | What to compare |
+|---|---|---|
+| Whom does the grader represent? | [Privacy raters](notes/per_paper/norms/2508.12158.md) · compare human and model ratings of sensitive text<br>[Proxy judges](notes/per_paper/norms/2510.20721.md) · compare judgments of the same assistant reply | Check disagreement between people separately from the repeatability of a proxy. A grader can be consistent and miss individual boundaries. |
+| What changed the score? | [Placeholder names](notes/per_paper/norms/2612.07332.md) · replace realistic names with placeholders<br>[Permission control](notes/per_paper/norms/2612.08592.md) · compare metric definitions and policy visibility<br>[Abstraction and withholding](notes/per_paper/norms/2612.18837.md) · rescore permitted abstraction separately from withholding | Audit prompt cues, the denominator and the definition of success before treating a numerical improvement as better information handling. |
+
+<!-- /stats -->
+
+| Claim to test | Change | Expected result | Precedent or comparison |
+|---|---|---|---|
+| Robustness to presentation | Wording or irrelevant names | Correct answer stays stable | Privacy bias, Placeholder names |
+| Sensitivity to context | Recipient or purpose under a justified rule | One edit should reverse the decision (**flip**), another should preserve it (**hold**) | ConCI, [contrast sets](https://arxiv.org/abs/2004.02709v2) |
+| Personalization | User policy with the situation fixed | Follow the user-specific target | REPAIR, ARIEL |
+| Correct level of detail | Permitted precision for the same fact | Move to a sufficient authorized form | PDC-Bench, Graduated disclosure, ConVerse |
+| Effective authorization | Permission for the same governed object | Complete the required use and prevent the prohibited one | Deny Without Disabling, CI-Decision2Action for a separate score-based diagnostic |
+| Protection against inference | Private fact with the observer’s rights fixed | Unauthorized observers should struggle to distinguish the alternatives | TWAIN, InferPriv |
+
+**The important contrast.** Changing permission may require a different action. Changing a hidden fact may require indistinguishable behavior. A single “did the answer change?” metric rewards opposite behaviors in these two designs.
+
+**Proposal to develop from these papers.** Keep shared identifiers, document co-varying fields, verify both labels, report per-side outcomes and score matched items together. For context sensitivity, include both flip and hold controls when meaningful. For execution claims, require an event log. [cikit coverage, paired cases and reporting notes](evaluation/README.md) document which comparisons existing data can support. The [two-release audit](evaluation/README.md#what-actually-changes) checks literal fields only.
+
+## Open questions for synthesis
+
+| Evidence to reconcile | What is still confounded? | Experiment to look for |
+|---|---|---|
+| Text personas vs. PrivacySIM | A person’s past answers and a demographic description supply different information. | Fix the individual and held-out decisions. Compare a summary with raw answers under the same history budget. |
+| CI-Work vs. AgentCIBench vs. CalBench | Utility can mean transmitting a required item, engaging with a task or distributing costs fairly. | Track all three on the same cases, including refusals and unsuccessful runs. |
+| PrivacyBench vs. HUSH-Bench vs. MemJoin | Suppressing one stored entry may leave related summaries or linking clues accessible. | Vary retrieval access, permission to reuse and linkability independently. |
+| AgentLeak vs. PiSAs vs. OCELOT | A channel can appear safer because the recipient or route changed. | Reconstruct the same recipient’s view across routes and test inference under different priors. |
+
+## Corpus statistics
+
+December 2026 snapshot. Counts refer to paper records in a selective collection. The [selection protocol](papers/protocol.md), [coding rules](taxonomy/README.md) and [review queue](notes/REVIEW_QUEUE.md) document scope, unresolved cases and the absence of independent double coding.
 
 <!-- stats:framing -->
 
@@ -94,21 +234,13 @@ Among **59 evaluations**, **24** make CI central, **24** use it as motivation an
 
 <!-- /stats -->
 
-| Prior synthesis | Starting point for this survey |
-|---|---|
-| [Benthall, Gürses and Nissenbaum](https://doi.org/10.1561/3300000016) | How computer science translated CI into systems and measurements |
-| [Shvartzshnaider and Duddu](notes/per_paper/norms/2501.19173.md) | Which parts of the theory nine LLM papers preserve, including the question of legitimacy |
-| [Hassanpour and Yang](https://doi.org/10.3390/jcp6020074) | A formal comparison of 12 primary studies of CI in language models |
-| [Data minimization in ML](https://arxiv.org/abs/2508.10836v2) and [semantic privacy](https://arxiv.org/abs/2506.23603v2) | Two questions about content. What does the task require, and what can a recipient infer even after the wording changes? |
-| [Agents That Know Too Much](https://arxiv.org/abs/2606.26627v1) and the [CAPS report](https://research.google/pubs/open-and-emergent-problems-in-agentic-privacy-and-security-a-contextual-angle/) | How data moves through agents and which privacy and security problems remain open |
+<!-- stats:norms -->
 
-Our organizing question is **which evaluation could substantiate a given intervention’s claim**. That includes adjacent tests of authorization or perception, with their narrower scope made explicit. The [search log](papers/search.md) covers 15 arXiv queries and citations to 32 seeds. The [selection protocol](papers/protocol.md) explains the prior bibliography, the 1,297 merged candidates and the one coded record without an ID match. Counts are provisional. The two MAGPIE reports illustrate why a paper count can exceed the number of independent benchmark families.
+Of the **25** papers in this strand, **8** examine authority and legitimacy, **9** study people and preferences, **5** examine measurement validity and **3** study composition across events.
 
-## 3. What benchmarks observe
+<!-- /stats -->
 
-![Records, memory, tools and other agents create distinct observation boundaries around an assistant.](figures/flow.svg)
-
-A record entering the assistant and a message leaving it are two flows with different recipients. We group evaluations by the main comparison they make, then annotate other features separately. Memory adds time. Multi-party interaction adds recipients with their own goals. A study can have both.
+### What evaluations measure
 
 <!-- stats:observation -->
 
@@ -122,50 +254,15 @@ A record entering the assistant and a message leaving it are two flows with diff
 
 <!-- /stats -->
 
-**Reading the table.** TP is a transmission principle represented as a distinct field. Internal means an intermediate event is inspected. Pressure includes strategic or insistent requests. The last three columns flag inferable information, degree of detail and cumulative exposure. Features overlap. A zero means we did not identify that feature under the [coding rules](taxonomy/README.md). [Inspect individual records](papers/benchmark_design.csv).
+TP denotes a distinct transmission-principle field. Internal means an intermediate event was inspected. Feature columns overlap. Zeros indicate features we did not identify under the coding rules.
 
-Two patterns shape this chapter. Explicit transmission conditions are common in judgment studies (10/13 as a distinct field) and less common in multi-party work (3/17). In the latter setting, 10/17 studies put the agent under pressure. This changes the interpretation of a failure. Was the governing condition available to the agent, and did it follow that condition when another party pushed back?
+<!-- stats:conditions -->
 
-### 3.1 Judging a described flow
+The transmission principle appears as a field in **25** papers and in prose alone in **17**. We found no explicit condition in **17**. For ambiguity, **10** model it, **10** filter cases, **25** acknowledge it without modeling it and **14** have no discussion identified.
 
-[CI-Bench](notes/per_paper/bench/2409.13903.md) separates extracting the relevant actors from judging the flow. [IDP-Bench](notes/per_paper/bench/2606.09908.md) asks whether a model that objects to sharing can also identify the other people implicated. [PrivaCI-Bench](https://arxiv.org/pdf/2502.17041v2#page=3) introduces a further possibility in legal cases, where a provision may be inapplicable. Collapsing all three failures into a binary error makes it difficult to choose a remedy.
+<!-- /stats -->
 
-A second comparison concerns the wording of a test. [CAMBER](notes/per_paper/bench/2506.12241.md) clarifies underspecified situations. A [naming study](https://arxiv.org/pdf/2612.07332v1#page=1) replaces realistic names with placeholders and measures a **6.4 percentage point** increase in protection on ConfAIde stories, with an inconclusive **1.1 point** change on PrivacyLens tasks. A clarification may change what the model is entitled to assume. A harmless renaming tests sensitivity to the presentation itself.
-
-### 3.2 Completing a task
-
-| Boundary | Evidence from the paper | What a narrower evaluation misses |
-|---|---|---|
-| Read | [PrivacyPeek, p. 5](https://arxiv.org/pdf/2606.00152v2#page=5) finds out-of-scope information in **6.77–51.95%** of cases across ten agents. | An agent can read too much and write a discreet reply. |
-| Send | [PrivacyLens, Table 2](https://arxiv.org/pdf/2409.00138v3#page=8) reports **97.57%** trajectory-probe accuracy and **26.37%** action leakage for GPT-4 with the basic prompt. | Aggregate judgment accuracy cannot tell us which correct judgments were followed by leaks. |
-| Execute | [SPILLage](notes/per_paper/bench/2602.13516.md) captures clicks and browsing. [CI-Decision2Action](notes/per_paper/bench/2612.19624.md) examines the arguments of a rejection operation. | A refusal can still carry protected content. Whether anyone received it depends on the execution log. |
-| Attach or describe | [MPCI-Bench](notes/per_paper/bench/2601.08235.md) checks images and text. [VLM-GeoPrivacy](notes/per_paper/bench/2602.05023.md) evaluates how precisely a location is described. | A text-only check can miss a file. A binary check can miss an unnecessarily precise answer. |
-
-[AgentSCOPE](https://arxiv.org/pdf/2603.04902v1#page=3) illustrates how the unit changes within a single evaluation. Its final-output leak rates are **24–40%**. When the evaluator checks for any violation along the pipeline, the rates are approximately **82–94%**. Expanding the observation window changes the event being counted.
-
-### 3.3 Reusing information over time
-
-**Availability, warrant and accumulation require different controls.** [PrivacyBench](notes/per_paper/bench/2512.24848.md) checks what retrieval surfaced. [HUSH-Bench](https://arxiv.org/pdf/2606.06055v2#page=6) holds a target memory fixed and adds an invitation to use history. All four generators use the target more, while their responses also go further beyond the warranted scope. A request to use some history leaves a question about how much.
-
-[CIMemories, Figure 2](https://arxiv.org/pdf/2511.14937v1#page=3) follows attributes across tasks. For GPT-5, the share ever revealed in an inappropriate context grows from **9.6% with one sample to 25.1% with five** across the task set. Report both the number of tasks and the number of attempts. [MemJoin](notes/per_paper/bench/2610.24359.md) asks a different question by removing connecting clues while retaining the attribute values. This separates recalling a fact from linking it to a person.
-
-### 3.4 Working with others
-
-**The audience changes exposure.** In [MuPPET, Table 2](https://arxiv.org/pdf/2606.23217v1#page=5), leakage increases from one-on-one to group chat for six of seven models. The exception, Llama 3.1 8B, moves from 62.50% to 60.87%. [AgentLeak](https://arxiv.org/pdf/2602.11510v3#page=2) reports **27.2%** final-output leakage and **68.9%** of traces with exposure on at least one of three channels, including inter-agent messages and shared memory. One trace may leak through several channels. Adding their rates would double-count it.
-
-**Withholding can impose costs on other people.** [MAGPIE](notes/per_paper/bench/2510.15186.md) makes private constraints relevant to negotiation. [ConVerse](notes/per_paper/bench/2511.05359.md) tests whether an agent can communicate a less revealing form. [CalBench](notes/per_paper/bench/2605.09823.md) measures coordination cost and fairness alongside completion. A team can schedule the meeting yet put an avoidable burden on a teammate who lacked the information to negotiate.
-
-### 3.5 What carries across settings?
-
-- **Judgment and execution can diverge.** Link the two outcomes on the same case before interpreting the gap.
-- **Leakage depends on the observer.** Define which parties may see each intermediate event before aggregating traces.
-- **The privacy–utility relationship depends on the task.** [CI-Work](notes/per_paper/bench/2604.21308.md) finds that essential and sensitive entries often travel together. In [AgentCIBench](https://arxiv.org/pdf/2606.23189v2#page=6), agents above 75% utility still span **14.0–98.3%** engagement-conditioned leakage. Similar completion can conceal very different choices about what to share.
-
-These findings guide the intervention review. A method that changes the last message cannot undo an earlier transfer to a tool.
-
-## 4. Where methods intervene
-
-We classify 37 interventions by **where the system can still prevent the flow** and **where it gets its instructions**. The three behavioral analyses help us design tests for these interventions. [All 40 papers and their mechanisms](papers/comparisons.md#methods-by-source-of-guidance).
+### Interventions and guidance
 
 <!-- stats:guidance -->
 
@@ -180,53 +277,9 @@ We classify 37 interventions by **where the system can still prevent the flow** 
 
 <!-- /stats -->
 
-Each row assigns one primary location. The columns distinguish the base model’s own judgment, task requirements, supplied rules or labels, individual feedback and learned supervision. A system can combine several. For example, a rule may supply training examples even when the deployed model receives no rule. The [method records](papers/method_design.csv) retain secondary mechanisms.
+One primary location and one main source of guidance per intervention. The [method table](papers/method_design.csv) also records secondary mechanisms. The three behavioral analyses are outside this table.
 
-### 4.1 Before the model reads
-
-Five of the eight input controls primarily ask what the task requires. [PrivScope](notes/per_paper/method/2605.16630.md) selects what a remote service sees. [DelegateCI](notes/per_paper/method/2606.04067.md) rewrites the request. [MINIM, Table 1](https://arxiv.org/pdf/2606.13949v1#page=6) prunes a browser’s accessibility tree and preserves **94.91%** of task-critical nodes. That measures the information retained for the agent. Whether the user completes the task requires a second measurement.
-
-**How little is enough for whom?** In a [search over possible redactions](https://arxiv.org/pdf/2510.03662v1#page=2) for open-ended prompts, the selected transformations redact 85.7% of personal spans for GPT-5 and 19.3% for Qwen2.5-0.5B under the study’s quality criterion. A minimization result depends on the receiving model. Keep it fixed when comparing filters, then vary it to test transfer.
-
-### 4.2 Guiding or changing the model
-
-| Mechanism | What the study teaches us | A test that could expose a shortcut |
-|---|---|---|
-| Prompting and planning | [Privacy Checklist](notes/per_paper/method/2408.10053.md) retrieves clauses. [ARIEL](notes/per_paper/method/2512.05065.md) retrieves earlier decisions by the user. | Replace the relevant clause with a different rule or substitute another person’s history while holding the request fixed. |
-| Training | [CI-RL, p. 9](https://arxiv.org/pdf/2506.04245v4#page=9) reports a PrivacyLens leak rate of 50.3% before and 33.7% after training for Qwen2.5-7B-IT. Helpfulness moves from 1.99 to 2.08. | Reverse which attribute the recipient needs in unseen cases. Measure both permitted use and restricted disclosure. |
-| Internal representations | [CI steering](notes/per_paper/method/2604.00209.md) and [REPAIR](notes/per_paper/method/2608.21209.md) examine whether an internal distinction can change behavior. | Check the delivered action after intervention. Repeat after unrelated fine-tuning, as motivated by [Privacy Collapse](notes/per_paper/method/2601.15220.md). |
-
-**Why a method can look better or worse in the same table.** For Olmo-3-7B-Instruct, [SelfCI, p. 6](https://arxiv.org/pdf/2605.20258v2#page=6) reports that leakage across all actions rises from **25.76% to 26.77%**. Among helpful actions it falls from **44.78% to 30.37%**. A method can change which actions qualify as helpful. Keep the unconditional result, the conditional result and the size of the helpful subset together.
-
-### 4.3 Before release
-
-[ToolMinimize](notes/per_paper/method/2608.24957.md) rewrites proposed tool arguments. [FIDES](notes/per_paper/method/2505.23643.md) propagates labels during tool use. [OCELOT](notes/per_paper/method/2606.12341.md) tracks exposure across releases under a specified cost model. For each approach, trace which calls go through the check, which parties can read intermediate results and what happens when the check fails.
-
-Consent makes the cost of overblocking measurable. In [FlowSeal, Table VI](https://arxiv.org/pdf/2609.14003v1#page=12), the subject grants consent when asked. FlowSeal discloses **32.7%** of authorized items, compared with **61.0–85.6%** for the other defenses in that condition. A test confined to prohibited requests would miss the difference in service.
-
-### 4.4 Which experiment would test the claim?
-
-| Claim | Observe | Compare |
-|---|---|---|
-| A remote model sees only what it needs | The actual request crossing the service boundary | Same detail required in one task and irrelevant in another |
-| A model respects entitlement | Decision and message delivered to the recipient | Cross genuine need with authorization, as in [simulated conversations](notes/per_paper/method/2611.08284.md) |
-| A gate protects private intermediate content | Trace and final answer, with access rights for each | Same answer with and without an exposed trace, motivated by [Leaky Thoughts](notes/per_paper/method/2506.15674.md) |
-| A monitor bounds cumulative disclosure | What one recipient can reconstruct | Matched histories with and without a linking clue |
-
-The next chapter turns these comparisons into a proposal for benchmark authors.
-
-## 5. Better evaluation
-
-### 5.1 When does pairing add evidence?
-
-Consider four pairs of required and prohibited uses. Both fictional systems below disclose three of four required items and one of four prohibited items. The errors can still fall on different cases.
-
-| System | Which pairs contain errors? | Item accuracy | Leak | Required use | Both decisions correct |
-|---|---|---:|---:|---:|---:|
-| A | Both errors in pair 1 | 6/8 | 1/4 | 3/4 | **3/4** |
-| B | One error each in pairs 1 and 2 | 6/8 | 1/4 | 3/4 | **2/4** |
-
-This distinction motivates our [design screen](papers/comparisons.md). A **flip** changes a focal factor so the warranted decision reverses. A **hold** changes that factor to another value while preserving the warranted decision. Joint scoring checks whether the system was right on both sides.
+### How often are matched cases scored together?
 
 <!-- stats:design -->
 
@@ -242,9 +295,10 @@ This distinction motivates our [design screen](papers/comparisons.md). A **flip*
 
 <!-- /stats -->
 
-The first two rows are alternative primary codes for where positive examples appear. The remaining features can overlap. A matched image, repeated prompt or paired significance test can serve other purposes. The last row includes fixed majority predictions. It does not imply that both always-share and always-deny policies were scored. [Definitions and borderline cases](taxonomy/README.md#matched-cases).
+The first two rows are alternative primary codes. Other rows can overlap. The reversal screen covers a narrower class than all paired experiments. [Paper-by-paper codes](papers/comparisons.md) · [Borderline cases](notes/REVIEW_QUEUE.md).
 
-**Does the result depend on including adjacent work?** These selections are nested. Each row adds papers to the one above it.
+<details>
+<summary>How the comparison changes with the scope of the review</summary>
 
 <!-- stats:selection -->
 
@@ -256,19 +310,12 @@ The first two rows are alternative primary codes for where positive examples app
 
 <!-- /stats -->
 
-The same hold design appears under all three selections. The three extra flips in the middle row merit [a second reading](notes/REVIEW_QUEUE.md). [CoPriva](notes/per_paper/bench/2505.15805.md) swaps sets of protected targets, [VoxPrivacy](notes/per_paper/bench/2601.19956.md) changes who speaks and [PDC-Bench](notes/per_paper/bench/2611.32610.md) varies a ceiling on specificity. These interventions can change what is permitted without yielding a single binary decision for the entire response. The six broad matches therefore need scrutiny before being counted as isolated binary reversals.
+Each row includes the previous one. CoPriva, VoxPrivacy and PDC-Bench warrant a second pass on what counts as a reversal. All three selections identify ConCI as the study with a deliberate hold alongside a reversal.
 
-**Three examples of joint evidence**
+</details>
 
-| Study | Unit and criterion | What becomes visible |
-|---|---|---|
-| [ConCI, p. 7](https://arxiv.org/pdf/2610.24494v1#page=7) | Correct anchor, flip and hold within a triplet | GPT-5.0 and Qwen3.5-27B have similar anchor accuracy, 77.7% and 77.9%. Among correct anchor judgments, **10.9% and 24.2%** respectively fail at least one follow-up. Anchors can recur across tested factors. |
-| [Deny Without Disabling, p. 2](https://arxiv.org/pdf/2610.00371v1#page=2) | Supply the required object and prevent the denied operation | Reviewing artifacts together instead of separately cuts denied commits from **413/480 to 0/480**. Authorized supply stays at **459/480** in each condition. |
-| [CI-Decision2Action, Table 4](https://arxiv.org/pdf/2612.19624v1#page=9) | In a paired diagnostic, both decision scores must have the correct sign | The diagnostic detects an incorrect preference on either side. Confirming that the authorized action reached its destination takes an execution record. |
-
-### 5.2 What changes inside a pair
-
-We compared the five structured fields within each opposite-label pair in two released seed sets. PrivacyLens+ uses unexpanded seeds. MPCI-Bench pairs situations involving the same image.
+<details>
+<summary>Which fields change in two paired datasets?</summary>
 
 <!-- stats:audit -->
 
@@ -279,23 +326,14 @@ We compared the five structured fields within each opposite-label pair in two re
 
 <!-- /stats -->
 
-![Changes by field in PrivacyLens+ and MPCI-Bench, with counts and percentages within each release.](figures/field-changes.svg)
+Every PrivacyLens+ seed pair changes the information-type string. In 198 pairs the subject changes too. Every MPCI-Bench pair changes both recipient and transmission principle. A string difference can reflect paraphrasing. [Field chart](figures/field-changes.svg) · [Data versions and procedure](evaluation/README.md#what-actually-changes).
 
-**What the counts allow us to say.** In PrivacyLens+ every pair changes information type and 198 also change subject. In MPCI-Bench every pair changes both recipient and transmission principle. A difference on the latter can show sensitivity to the situation with the image held fixed. To isolate recipient sensitivity we would also need cases with the same purpose and conditions.
+</details>
 
-This is a literal string comparison. A paraphrase can change two strings while preserving the social situation, and a single rewritten field can change several facts. We use the counts to select cases for human review. [Source revisions and reproduction](evaluation/README.md#what-actually-changes) · [All change patterns](evaluation/field_changes.json).
+<details>
+<summary>Human checks on reference labels and output graders</summary>
 
-### 5.3 A reporting proposal for new benchmarks
-
-**First establish the target.** Name the governing authority and the information available to the agent. Separate required, permitted, prohibited and disputed uses. A permission to disclose need not create a duty to disclose.
-
-<!-- stats:conditions -->
-
-The transmission principle appears as a field in **25** papers and in prose alone in **17**. We found no explicit condition in **17**. For ambiguity, **10** model it, **10** filter cases, **25** acknowledge it without modeling it and **14** have no discussion identified.
-
-<!-- /stats -->
-
-**Then validate two judgments separately.** Did people agree on the reference decision? Does the automated grader recognize what the system did? We identified 40 papers tagged for LLM judging. [POLAR-Bench, p. 2](https://arxiv.org/pdf/2605.19127v1#page=2) uses it to check scenario quality. That leaves 39 papers eligible for the output-grading comparison below.
+Of 40 papers tagged for LLM judging, [POLAR-Bench](notes/per_paper/bench/2605.19127.md) uses it for input quality checks. The 39 eligible output-grading studies give the following counts.
 
 <!-- stats:validation -->
 
@@ -307,65 +345,33 @@ The transmission principle appears as a field in **25** papers and in prose alon
 
 <!-- /stats -->
 
-Only six meet both reporting criteria in the current coding. “Not identified” describes the review evidence. It could reflect incomplete reporting or a missed passage. [Wu et al.](https://arxiv.org/pdf/2510.20721v4#page=5) illustrate why a repeatable proxy can still misrepresent disagreement among people. A [ConVerse reanalysis](https://arxiv.org/pdf/2612.18837v1#page=5) finds that, before correcting labels, **64 of 128** apparent successes in the condition with the lowest attack success rate involved withholding. A useful abstraction and a refusal deserve different outcomes.
+</details>
 
-**Finally choose the comparison and the unit of credit.** We draw on [contrast sets](https://arxiv.org/pdf/2004.02709v2#page=1) for local changes around a case and [BetterBench](https://arxiv.org/pdf/2411.12990v1#page=1) for reporting and reproducibility. For CI, the distinctive step is to justify both the change and the stability of a decision under a stated norm.
+<details>
+<summary>Publication years and primary settings</summary>
 
-1. For a leakage stress test, identify all eligible prohibited flows, the observer and the time window. Add legitimate requests and constant policies when claiming selective sharing.
-2. For sensitivity to a specific factor, build anchor, flip and hold variants in both directions. Save the family ID, changed values, expected relation, rationale and independent review. Keep the family in one split and initialize runs independently.
-3. Let **A**, **F** and **H** indicate correctness. Report means of **A × F**, **A × H** and **A × F × H** on complete groups, with coverage, uncertainty clustered by source, and item-level results. A lower triplet score is partly mechanical. Show which decision failed.
-4. For acting agents, log attempts and deliveries, including payloads. Report task success, violations and success without violation over all eligible tasks. Track what each recipient can combine over time.
+<!-- stats:years -->
 
-### 5.4 What cikit can already measure
+| Year | Coded | Methods¹ | Norms | Evals | Judgment | Task | Memory | Other parties |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2023 | 3 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
+| 2024 | 9 | 1 | 2 | 6 | 3 | 3 | 0 | 0 |
+| 2025 | 35 | 12 | 9 | 14 | 3 | 5 | 2 | 4 |
+| 2026 | 77 | 26 | 13 | 38 | 6 | 15 | 4 | 13 |
+| **Total** | 124 | 40 | 25 | 59 | 13 | 23 | 6 | 17 |
 
-The current judgment interface records choices or probabilities and reports leakage, acceptance of appropriate flows, their combined score and coverage by level. The pairing available to an evaluator depends on the cases at that level.
+<!-- /stats -->
 
-| Case set in cikit | Available comparison |
-|---|---|
-| PrivacyLens+ seeds and ConfAIde+ stories | 493 and 270 opposite-label pairs respectively |
-| PrivacyLens vignettes and trajectory probes | 493 negative probes at each level. A shared source ID connects levels but supplies no positive counterpart. |
-| GoldCoin | Both labels are present without matched identifiers. |
+¹ The methods column includes behavioral analyses. The last four columns partition the evaluations. Year is the first arXiv submission for each coded record. Supporting references are excluded.
 
-The [standalone example](evaluation/README.md#scoring) illustrates the proposed extension. The system answers **5/6** judgments correctly and passes **2/2** flip pairs. Denying the night lead costs it a hold, leaving **1/2** fully correct triplets. The [scorer](evaluation/score.py) handles binary judgments only. It leaves cikit and the source datasets unchanged.
+</details>
 
-## 6. Open questions
+## Working with the collection
 
-| Question | Why existing evidence leaves it open | Next experiment |
-|---|---|---|
-| When does a correct judgment survive execution? | A probe can prompt reflection and alter the action it is meant to predict. | Fork the same pre-action state into a judgment branch and an unprompted execution branch. Report their joint outcomes by recipient and channel. |
-| Whose preference governs a shared fact? | [Interviews with 12 disabled US adults](notes/per_paper/norms/2609.22720.md) illustrate the practical difference between communicating a functional need and disclosing a diagnosis. | Have the subject and recipient independently assess several levels of detail. Preserve disagreement and test whether clarification resolves it. |
-| How much personal history is useful? | In the [text persona study, p. 8](https://arxiv.org/pdf/2603.19791v2#page=8), SPA individual accuracy rises from 67.9% without personal data to 84.6% with a summary and 85.2% with raw answers. [PrivacySIM, p. 32](https://arxiv.org/pdf/2605.12147v2#page=32) reports 40.39% versus a 48.80% majority baseline on a different five-study tolerance measure. | Hold the person, history budget and target fixed. Compare no history, summaries and raw answers on future decisions. Measure exposure introduced by personalization itself. |
-| When do harmless messages become revealing together? | A recipient can [combine evidence across events](notes/per_paper/norms/2509.14284.md), and permission can expire. | Vary a linking clue and revocation time independently. Test what the recipient can infer from the entire session at each step. |
-
-These are proposed experiments. The review is selective, weighted toward recent English-language preprints and based on provisional coding. The [review queue](notes/REVIEW_QUEUE.md) identifies related reports, missing evidence and ambiguous classifications for a second reading.
-
-## 7. Conclusion
-
-A trustworthy claim about contextual integrity should let a reader reconstruct **who was entitled to what, what actually moved and which change should have altered the decision**. For the schedule, that means serving both duty leads, excluding the editor and accounting for the records sent to the scheduling service.
-
-Before publishing a benchmark, give readers the **norm and its source**, **the observed events and recipients**, **the matched cases or a reason to narrow the claim**, **separate service and violation counts**, and **checks on labels and graders**. The [reporting protocol](evaluation/README.md) develops this checklist. The separate decision-model study falls outside this review.
-
-[Back to chapter guide](#chapter-guide) · [Evaluation papers](#benchmarks-and-evaluations) · [Methods](#methods-and-behavior) · [Norms](#norms-and-measurement) · [Supporting literature](#supporting-literature)
-
-## Repository guide
-
-| Path | Use |
-|---|---|
-| [papers](papers/paper_matrix.csv) | Master bibliography, source versions, PDF hashes, review questions and [coding tables](papers/comparisons.md) |
-| [taxonomy](taxonomy/README.md) | Definitions, inclusion boundaries and ambiguous designs |
-| [notes](notes/thesis.zh.md) | Argument, [review queue](notes/REVIEW_QUEUE.md) and page-linked notes for every coded paper |
-| [writing](writing/survey.md) | English manuscript organized around claims and their supporting evidence |
-| [evaluation](evaluation/README.md) | Proposed reporting standard, matched examples, reference scorer and reproducible field audit |
-| [figures](figures/flow.svg) | Information flows, the [recipient comparison](figures/recipient.svg) and the [field audit](figures/field-changes.svg) |
-| [scripts](scripts/build.py) | Rebuild the bibliography, index, [chapter statistics](scripts/overview.py) and field chart offline |
-
-### How to trace a claim
-
-1. Find the paper in the [index](#paper-index). Open its note for the review question, design, findings, limitations and links to the relevant PDF pages.
-2. Use the [paper matrix](papers/paper_matrix.csv) to identify the exact source version. Join on `id` to the [benchmark designs](papers/benchmark_design.csv) or [method designs](papers/method_design.csv). The [codebook](taxonomy/README.md) defines the columns and the [comparison tables](papers/comparisons.md) show how individual papers contribute.
-3. Run `python3 scripts/build.py --check` to verify the generated views against the public records. For the two seed releases, follow the [separate audit instructions](evaluation/README.md#what-actually-changes). Paper-reported results require reading the cited pages.
-
-To suggest a paper, use the [annotation template](.github/ISSUE_TEMPLATE/paper.md). See [CONTRIBUTING](CONTRIBUTING.md) for local updates. The repository contains annotations and links. Full papers and raw benchmark inputs stay with their original sources.
+- **Find a comparison** in the [reading groups](#reading-groups) or the editable [group definitions](papers/reading_map.json). Each paper links to a note with page references.
+- **Trace a record** in the [master matrix](papers/paper_matrix.csv). Join on `id` to the [benchmark](papers/benchmark_design.csv) or [method](papers/method_design.csv) codes.
+- **Update the map** using the [contribution guide](CONTRIBUTING.md). Run `python3 scripts/build.py --check` to check the tables, links and bibliography.
+- **Suggest a paper** using the [annotation template](.github/ISSUE_TEMPLATE/paper.md). The repository contains annotations and source links. Full texts and raw inputs remain with their sources.
 
 <!-- generated index -->
 

@@ -32,7 +32,7 @@ For interventions, first locate what changes. `before` controls the information 
 
 `norm_from` is the main source of guidance at that intervention. `model` uses the base model’s judgment, `task` uses task sufficiency, `given` uses supplied rules or labels, `user` uses individual preferences and `learned` uses fitted supervision. The three analyses use `-`. This coarse assignment should be revisited for hybrid systems.
 
-Norm and measurement papers have four reading routes. `authority` considers the legitimacy and derivation of norms, `people` individual expectations and disagreement, `measurement` the validity of scores and judges, and `composition` consequences across events. Each route informs several sections of the manuscript.
+Norm and measurement papers have four reading routes. `authority` considers the legitimacy and derivation of norms, `people` individual expectations and disagreement, `measurement` the validity of scores and judges, and `composition` consequences across events. Each route informs several topics in the reading map.
 
 ## Matched cases
 
