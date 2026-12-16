@@ -8,7 +8,7 @@ Start with a [paper suggestion](.github/ISSUE_TEMPLATE/paper.md) or a correction
 2. Fill the metadata, page count and hash in the matrix. Choose a primary home under the [coding rules](taxonomy/README.md). Only coded papers need a review question and a CI framing. Use the semicolon followed by a space between authors.
 3. For a coded paper, add `notes/per_paper/<role>/<id>.md`. Start from [a worked example](notes/per_paper/bench/2610.24494.md). Include the exact title, versioned link, short name in bold, matrix question and at least one relevant PDF page link. Explain the comparison, the evidence and its limitations. Record what is unclear.
 4. Add a matching row in [benchmark design](papers/benchmark_design.csv) or [method design](papers/method_design.csv) for those roles. Keep IDs, short names and sections identical. Explain any disputed code in the [review queue](notes/REVIEW_QUEUE.md).
-5. Rebuild with Python 3.10 or later. Edit only the part of README above the generated marker. Check the snapshot dates, manuscript counts and narrative conclusions separately before publishing an updated corpus.
+5. Rebuild with Python 3.10 or later. Edit the chapter prose directly in README above the `generated index` marker. The build replaces each `<!-- stats:… -->` block, the field-change figure and the paper index. Update the dated interpretation, source-page links and manuscript separately when the evidence changes.
 
 ```sh
 python3 scripts/build.py

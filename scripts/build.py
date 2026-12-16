@@ -1,10 +1,12 @@
-"""Build the reading index, comparison tables and BibTeX from public CSV files."""
+"""Build the chapter statistics, figures, reading index, comparisons and BibTeX."""
 from argparse import ArgumentParser
 from collections import Counter
 import csv
 import hashlib
+import json
 from pathlib import Path
 import re
+from overview import field_figure, refresh_overview
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = "<!-- generated index -->"
@@ -56,6 +58,14 @@ def validate(papers, benches, methods, library):
                 choices.add("n/a")
             require(r[k] in choices, f"{i} {k}")
         require(r["joint"] != "yes" or r["flip"] == "yes", f"Review joint criterion {i}")
+        require(r["hold"] != "yes" or r["flip"] == "yes", f"Review hold criterion {i}")
+        require(r["tp"] in {"explicit_field", "in_text_only", "absent"}, f"{i} tp")
+        require(r["ambiguity"] in {"modelled", "filtered_out", "acknowledged_only",
+                                   "not_discussed"}, f"{i} ambiguity")
+        for key in ("looks_inside", "pressure", "inferred", "detail_level", "accumulation"):
+            require(r[key] in {"0", "1"}, f"{i} {key}")
+        if r["judge_human"] != "n/a":
+            require("llm_judge" in r["scorer"].split(";"), f"Check output judge eligibility {i}")
     for i, r in methods.items():
         valid = r["norm_from"] == "-" if r["section"] == "analysis" else r["norm_from"] in NORMS
         require(valid, f"Method norm source {i}")
@@ -123,6 +133,19 @@ def index(rows):
     return "\n".join(lines)
 
 
+def guidance_table(methods):
+    lines = ["| Intervention | " + " | ".join(NORMS.values()) + " | Total |",
+             "|---|" + "---:|" * (len(NORMS) + 1)]
+    active = [r for r in methods.values() if r["section"] != "analysis"]
+    groups = SECTIONS["method"][1]
+    for s in [k for k in groups if k != "analysis"] + [""]:
+        parts = [r for r in active if not s or r["section"] == s]
+        title = groups.get(s, "All interventions")
+        lines.append(f"| {title} | " + " | ".join(str(sum(r["norm_from"] == n for r in parts))
+                                                  for n in NORMS) + f" | {len(parts)} |")
+    return lines
+
+
 def comparisons(papers, benches, methods):
     def link(r):
         return f"[{r['name']}](../{note(papers[r['id']])})"
@@ -155,13 +178,7 @@ def comparisons(papers, benches, methods):
     lines += ["", "## Methods by source of guidance", "",
               "Each intervention has one primary location and one principal source of guidance. "
               "Additional mechanisms remain in the [method CSV](method_design.csv). Behavioral analyses are listed separately.", "",
-              "| Intervention | " + " | ".join(NORMS.values()) + " | Total |",
-              "|---|" + "---:|" * (len(NORMS) + 1)]
-    active = [r for r in methods.values() if r["section"] != "analysis"]
-    for s, title in [*list(SECTIONS["method"][1].items())[:-1], ("", "All interventions")]:
-        parts = [r for r in active if not s or r["section"] == s]
-        lines.append(f"| {title} | " + " | ".join(str(sum(r["norm_from"] == n for r in parts))
-                                                  for n in NORMS) + f" | {len(parts)} |")
+              *guidance_table(methods)]
     for s, title in SECTIONS["method"][1].items():
         lines += ["", "### " + title, ""]
         for r in methods.values():
@@ -199,7 +216,17 @@ def main():
     validate(papers, benches, methods, args.library)
     intro = (ROOT / "README.md").read_text()
     require(intro.count(MARKER) == 1, "Expected exactly one index marker")
-    views = {"README.md": intro.partition(MARKER)[0] + MARKER + "\n\n" + index(papers.values()),
+    audit = json.loads((ROOT / "evaluation/field_changes.json").read_text())
+    overview = refresh_overview(intro.partition(MARKER)[0], papers, benches,
+                                guidance_table(methods), audit)
+    for paper, version, page in re.findall(
+            r"https://arxiv.org/(?:abs|pdf)/(\d{4}\.\d+)(v\d+)?(?:#page=(\d+))?\)", overview):
+        require(paper in papers and papers[paper]["version"] == paper + version,
+                f"Check cited README version for {paper}")
+        require(not page or 1 <= int(page) <= int(papers[paper]["pages"]),
+                f"Check README locator for {paper}, page {page}")
+    views = {"README.md": overview + MARKER + "\n\n" + index(papers.values()),
+             "figures/field-changes.svg": field_figure(audit),
              "papers/comparisons.md": comparisons(papers, benches, methods),
              "papers/bibtex/all.bib": "\n".join(bibtex(r) for r in papers.values())}
     for name, content in views.items():

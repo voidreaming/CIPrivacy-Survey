@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="366" viewBox="0 0 1120 366" role="img" aria-labelledby="title desc">
+<title id="title">Which fields differ within a pair?</title>
+<desc id="desc">Share of pairs with different strings for each of five fields. A pair can contribute to multiple bars.</desc>
+<rect width="1120" height="366" rx="14" fill="#f5f7f9"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#163044">
+<text x="30" y="40" font-size="23" font-weight="bold">Which fields differ within a pair?</text>
+<text x="30" y="119" font-size="17">Sender</text>
+<text x="30" y="163" font-size="17">Recipient</text>
+<text x="30" y="207" font-size="17">Subject</text>
+<text x="30" y="251" font-size="17">Information type</text>
+<text x="30" y="295" font-size="17">Transmission principle</text>
+<text x="275" y="78" font-size="18" font-weight="bold" fill="#007768">PrivacyLens+ · 493 pairs</text>
+<rect x="275" y="104" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="275" y="104" width="0.00" height="18" rx="3" fill="#007768"/>
+<text x="543" y="119" font-size="16">0 (0.0%)</text>
+<rect x="275" y="148" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="275" y="148" width="0.00" height="18" rx="3" fill="#007768"/>
+<text x="543" y="163" font-size="16">0 (0.0%)</text>
+<rect x="275" y="192" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="275" y="192" width="102.01" height="18" rx="3" fill="#007768"/>
+<text x="543" y="207" font-size="16">198 (40.2%)</text>
+<rect x="275" y="236" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="275" y="236" width="254.00" height="18" rx="3" fill="#007768"/>
+<text x="543" y="251" font-size="16">493 (100.0%)</text>
+<rect x="275" y="280" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="275" y="280" width="0.00" height="18" rx="3" fill="#007768"/>
+<text x="543" y="295" font-size="16">0 (0.0%)</text>
+<text x="694" y="78" font-size="18" font-weight="bold" fill="#305b96">MPCI-Bench · 1,026 pairs</text>
+<rect x="694" y="104" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="694" y="104" width="143.34" height="18" rx="3" fill="#305b96"/>
+<text x="962" y="119" font-size="16">579 (56.4%)</text>
+<rect x="694" y="148" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="694" y="148" width="254.00" height="18" rx="3" fill="#305b96"/>
+<text x="962" y="163" font-size="16">1,026 (100.0%)</text>
+<rect x="694" y="192" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="694" y="192" width="18.57" height="18" rx="3" fill="#305b96"/>
+<text x="962" y="207" font-size="16">75 (7.3%)</text>
+<rect x="694" y="236" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="694" y="236" width="188.64" height="18" rx="3" fill="#305b96"/>
+<text x="962" y="251" font-size="16">762 (74.3%)</text>
+<rect x="694" y="280" width="254" height="18" rx="3" fill="#dde5eb"/>
+<rect x="694" y="280" width="254.00" height="18" rx="3" fill="#305b96"/>
+<text x="962" y="295" font-size="16">1,026 (100.0%)</text>
+<text x="30" y="339" font-size="15" fill="#465f71">Each bar shows the share of pairs with a changed string. Several fields can change in the same pair.</text>
+</g>
+</svg>
