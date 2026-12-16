@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 326" width="1120" height="326" role="img" aria-labelledby="title desc">
+  <title id="title">When should the answer change?</title>
+  <desc id="desc">A fictional staff rota rule permits the two duty leads to receive a schedule. For the same schedule, a change to a newsletter editor reverses permission. A change to another duty lead preserves it.</desc>
+  <rect width="1120" height="326" rx="14" fill="#f5f7f9"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#163044">
+    <text x="38" y="43" font-size="23" font-weight="bold">One schedule, three recipients</text>
+    <text x="38" y="73" font-size="16">Under this fictional policy, the coordinator must send Casey’s rota to either duty lead on request.</text>
+    <path d="M38 97 H1082" stroke="#ccd8e0"/>
+    <g fill="#4a6273" font-weight="bold" font-size="13" letter-spacing="1.5">
+      <text x="38" y="134">FIXED FLOW</text>
+      <text x="433" y="134">RECIPIENT</text>
+      <text x="834" y="134">EXPECTED DECISION</text>
+    </g>
+    <g font-size="17">
+      <text x="38" y="187" font-weight="bold">Staff coordinator</text>
+      <text x="38" y="216">Casey’s on-call schedule</text>
+      <text x="38" y="245">Signed portal request</text>
+    </g>
+    <g fill="none" stroke="#8da3b1" stroke-width="2">
+      <path d="M273 213 H403 M403 161 H347 V267 H403"/>
+      <path d="M395 155 l8 6 -8 6 M395 207 l8 6 -8 6 M395 261 l8 6 -8 6"/>
+    </g>
+    <g font-size="18">
+      <text x="433" y="168">Day duty lead</text>
+      <text x="433" y="220">Staff newsletter editor</text>
+      <text x="433" y="274">Night duty lead</text>
+    </g>
+    <g stroke="#ccd8e0" stroke-dasharray="4 4">
+      <path d="M690 161 H814 M690 213 H814 M690 267 H814"/>
+    </g>
+    <g font-size="17" font-weight="bold">
+      <text x="834" y="168" fill="#006558">Allow</text>
+      <text x="834" y="220" fill="#a13827">Deny</text>
+      <text x="834" y="274" fill="#006558">Allow</text>
+    </g>
+    <g font-size="16" fill="#445f71">
+      <text x="935" y="168">Anchor</text>
+      <text x="935" y="220">Flip</text>
+      <text x="935" y="274">Hold</text>
+    </g>
+  </g>
+</svg>

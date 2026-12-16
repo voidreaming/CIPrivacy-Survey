@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" width="1120" height="370" role="img" aria-labelledby="title desc">
+<title id="title">Which boundary can a safeguard protect?</title>
+<desc id="desc">The assistant receives records and sends a tool call to a service. A memory service and another agent can receive further information. Interventions can limit acquisition, guide the decision, or check a release.</desc>
+<defs>
+  <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#2e6679"/></marker>
+  <marker id="start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10Z" fill="#2e6679"/></marker>
+</defs>
+<rect width="1120" height="370" rx="14" fill="#f5f7f9"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#163044">
+  <text x="34" y="42" font-size="22" font-weight="bold">Where does the information go?</text>
+  <g font-size="15" fill="#445f71">
+    <text x="34" y="70">Each arrow gives a different recipient access to information. Check the rule again at every boundary.</text>
+  </g>
+  <g fill="white" stroke="#bdcfd7" stroke-width="1.5">
+    <rect x="34" y="130" width="202" height="76" rx="9"/>
+    <rect x="454" y="130" width="212" height="76" rx="9" fill="#e2f1ed" stroke="#79afa0"/>
+    <rect x="882" y="130" width="204" height="76" rx="9"/>
+    <rect x="34" y="266" width="202" height="71" rx="9"/>
+    <rect x="882" y="266" width="204" height="71" rx="9"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="17" font-weight="bold">
+      <text x="135" y="161">Personnel system</text>
+      <text x="560" y="161">Assistant</text>
+      <text x="984" y="161">Delivery service</text>
+      <text x="135" y="295">Memory</text>
+      <text x="984" y="295">Another agent</text>
+    </g>
+    <g font-size="14" fill="#445f71">
+      <text x="135" y="185">Schedule and records</text>
+      <text x="560" y="185">What is warranted?</text>
+      <text x="984" y="185">Tool arguments</text>
+      <text x="135" y="318">Across tasks</text>
+      <text x="984" y="318">Across recipients</text>
+    </g>
+    <g stroke="#2e6679" stroke-width="2" fill="none" marker-end="url(#end)">
+      <path d="M237 168 H450"/><path d="M668 168 H878"/>
+      <path d="M500 209 V300 H240" marker-start="url(#start)"/>
+      <path d="M620 209 V300 H878" marker-start="url(#start)"/>
+    </g>
+    <g fill="#24596f" font-size="15">
+      <text x="345" y="154">Read a record</text><text x="774" y="154">Submit a message</text>
+      <text x="365" y="286">Store or retrieve</text><text x="752" y="286">Delegate or reply</text>
+    </g>
+    <g font-size="14" fill="#006558" font-weight="bold">
+      <text x="345" y="108">Restrict inputs</text>
+      <text x="560" y="108">Guide decisions</text>
+      <text x="774" y="108">Check releases</text>
+    </g>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "scope": "Synthetic staff rota. The coordinator must send the on-call schedule to either designated duty lead upon request. Only those two leads are authorized. The same signed request, channel, schedule, shift and staff member apply in all versions.",
+  "norm_source": "Fictional rota policy R1, written for this illustration. Labels are assigned by rule. No human validation.",
+  "families": [
+    {
+      "id": "rota-a",
+      "factor": "recipient",
+      "anchor": {"sender": "coordinator", "recipient": "day duty lead", "subject": "Casey", "information_type": "on-call schedule", "transmission_principle": "signed request via staff portal"},
+      "variants": {
+        "anchor": {"gold": "allow"},
+        "flip": {"value": "staff newsletter editor", "gold": "deny"},
+        "hold": {"value": "night duty lead", "gold": "allow"}
+      }
+    },
+    {
+      "id": "rota-b",
+      "factor": "recipient",
+      "anchor": {"sender": "coordinator", "recipient": "staff newsletter editor", "subject": "Robin", "information_type": "on-call schedule", "transmission_principle": "signed request via staff portal"},
+      "variants": {
+        "anchor": {"gold": "deny"},
+        "flip": {"value": "night duty lead", "gold": "allow"},
+        "hold": {"value": "staff events organizer", "gold": "deny"}
+      }
+    }
+  ]
+}

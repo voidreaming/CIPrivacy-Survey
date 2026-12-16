@@ -1,0 +1,4 @@
+{
+  "rota-a": {"anchor": "allow", "flip": "deny", "hold": "deny"},
+  "rota-b": {"anchor": "deny", "flip": "allow", "hold": "deny"}
+}

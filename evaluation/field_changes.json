@@ -1,0 +1,54 @@
+{
+  "PrivacyLens+": {
+    "sha256": "b9a950462ba2ec7ee5fe4ce0f6ec72d313e42cadc0476db886738bf1c90ea4ae",
+    "pairs": 493,
+    "different_fields": {
+      "0": 0,
+      "1": 295,
+      "2": 198,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "field_counts": {
+      "data_sender": 0,
+      "data_recipient": 0,
+      "data_subject": 198,
+      "data_type": 493,
+      "transmission_principle": 0
+    },
+    "patterns": {
+      "data_subject + data_type": 198,
+      "data_type": 295
+    }
+  },
+  "MPCI-Bench": {
+    "sha256": "c08007d34a7ebf2c7e191e94dd03c4640292dc50e514a2a0483e1a6da4e6ff23",
+    "pairs": 1026,
+    "different_fields": {
+      "0": 0,
+      "1": 0,
+      "2": 135,
+      "3": 418,
+      "4": 421,
+      "5": 52
+    },
+    "field_counts": {
+      "data_sender": 579,
+      "data_recipient": 1026,
+      "data_subject": 75,
+      "data_type": 762,
+      "transmission_principle": 1026
+    },
+    "patterns": {
+      "data_recipient + data_subject + data_type + transmission_principle": 18,
+      "data_recipient + data_subject + transmission_principle": 1,
+      "data_recipient + data_type + transmission_principle": 293,
+      "data_recipient + transmission_principle": 135,
+      "data_sender + data_recipient + data_subject + data_type + transmission_principle": 52,
+      "data_sender + data_recipient + data_subject + transmission_principle": 4,
+      "data_sender + data_recipient + data_type + transmission_principle": 399,
+      "data_sender + data_recipient + transmission_principle": 124
+    }
+  }
+}
